@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 548 140" role="img" aria-label="Quick Zaika">
+  <defs>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&amp;display=swap');</style>
+    <linearGradient id="qzTile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3D7BFF"/><stop offset="0.55" stop-color="#2866FF"/><stop offset="1" stop-color="#14297F"/>
+    </linearGradient>
+    <linearGradient id="qzSaffron" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFC247"/><stop offset="1" stop-color="#FF8A00"/>
+    </linearGradient>
+    <linearGradient id="qzSwoosh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FF8A00" stop-opacity="0"/><stop offset="0.35" stop-color="#FFA41B"/><stop offset="1" stop-color="#FFC247"/>
+    </linearGradient>
+    <mask id="qzCut">
+      <rect width="120" height="120" fill="#fff"/>
+      <path d="M62 76 C 74 90, 90 96, 106 92" fill="none" stroke="#000" stroke-width="22" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <g transform="translate(10 10)">
+    <rect x="4" y="4" width="112" height="112" rx="30" fill="url(#qzTile)"/>
+    <g stroke="#FFFFFF" stroke-linecap="round" stroke-width="5">
+      <line x1="14" y1="46" x2="24" y2="46" opacity="0.45"/>
+      <line x1="10" y1="57" x2="24" y2="57" opacity="0.7"/>
+      <line x1="15" y1="68" x2="24" y2="68" opacity="0.45"/>
+    </g>
+    <circle cx="64" cy="56" r="28" fill="none" stroke="#FFFFFF" stroke-width="12" mask="url(#qzCut)"/>
+    <path d="M62 76 C 74 90, 90 96, 106 92" fill="none" stroke="url(#qzSaffron)" stroke-width="11" stroke-linecap="round"/>
+    <path d="M64 42 C71 50 74 56 72 62 C70 68 66 70 64 70 C60 70 55 67 55 61 C55 56 58 53 60 50 C61 54 63 56 65 55 C66 52 65 47 64 42 Z" fill="url(#qzSaffron)"/>
+  </g>
+  <text x="148" y="80" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-size="60" font-weight="800" textLength="380" lengthAdjust="spacingAndGlyphs" fill="#0B1B4D">Quick <tspan fill="#2866FF">Zaika</tspan></text>
+  <path d="M352 96 Q 440 84 530 90" fill="none" stroke="url(#qzSwoosh)" stroke-width="6" stroke-linecap="round"/>
+  <text x="150" y="122" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="3" fill="#5B6B8C">HAR ZAIKA &#183; MINUTES MEIN</text>
+</svg>

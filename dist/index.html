@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/brand/qz-mascot.png" />
+    <link rel="alternate icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0B1B4D" />
+    <meta name="description" content="Quick Zaika: order from local restaurants and get it delivered in minutes." />
+    <title>Quick Zaika</title>
+    <script>
+      // Set theme and language before first paint to avoid a flash.
+      try {
+        var t = localStorage.getItem('qz.theme');
+        var dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        var l = localStorage.getItem('qz.locale');
+        if (l === 'ur') { document.documentElement.lang = 'ur'; document.documentElement.dir = 'rtl'; }
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="/assets/index-B-h4wSGb.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CKMA9y7w.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

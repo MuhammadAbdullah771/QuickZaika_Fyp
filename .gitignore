@@ -1,0 +1,21 @@
+# Dependencies and builds
+node_modules/
+# dist/ IS committed: Hostinger shared hosting cannot run `npm run build`, so the built site ships in git.
+dist-ssr/
+*.local
+
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

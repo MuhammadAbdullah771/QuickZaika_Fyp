@@ -1,0 +1,25 @@
+# Hostinger (Apache) entry point.
+# Hostinger's Git deploy copies this whole repo into public_html, but only the compiled site in
+# dist/ should be public. Every request is served from dist/, so source files, package.json and
+# docs are never reachable from the web.
+
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Force HTTPS.
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Serve everything from dist/ (dist/.htaccess handles client-side routes).
+  RewriteCond %{REQUEST_URI} !^/dist/
+  RewriteRule ^(.*)$ dist/$1 [L]
+</IfModule>
+
+# Never serve dotfiles (.env, .git, ...) even if one is uploaded by mistake.
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>

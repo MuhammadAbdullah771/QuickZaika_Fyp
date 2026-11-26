@@ -1,0 +1,360 @@
+/*
+ * Quick Zaika design system for the web (source: brand/tokens.json, brand/BRAND_GUIDE.md).
+ * Colours are CSS variables so light/dark swap at runtime; Tailwind utilities read them
+ * through @theme, e.g. bg-brand-600, text-ink-muted, rounded-lg, shadow-card.
+ */
+@import "tailwindcss";
+
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/poppins/700.css";
+@import "@fontsource/poppins/800.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/noto-nastaliq-urdu/400.css";
+@import "@fontsource/noto-nastaliq-urdu/700.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --qz-brand-50: #EEF3FF;
+  --qz-brand-100: #DCE6FF;
+  --qz-brand-600: #2866FF;
+  --qz-brand-700: #1E52E6;
+  /* Large blue surfaces with white text (hero, banners). Stays deep in dark mode. */
+  --qz-brand-fill: #2866FF;
+  --qz-navy-900: #0B1B4D;
+  --qz-saffron-50: #FFF4E3;
+  --qz-saffron-500: #FF9F1C;
+  --qz-saffron-700: #B45F00;
+  --qz-surface-0: #FFFFFF;
+  --qz-surface-50: #F6F8FC;
+  --qz-surface-100: #EDF1F8;
+  --qz-border: #DCE3EF;
+  --qz-border-strong: #8E9BB8;
+  --qz-ink: #0B1B4D;
+  --qz-ink-muted: #4F5D7A;
+  --qz-ink-inverse: #FFFFFF;
+  --qz-success-50: #E8F7EE;
+  --qz-success-600: #15803D;
+  --qz-warning-50: #FEF3E2;
+  --qz-warning-600: #B45309;
+  --qz-danger-50: #FDECEC;
+  --qz-danger-600: #DC2626;
+  --qz-shadow-card: 0 1px 2px rgba(11, 27, 77, 0.06), 0 2px 8px rgba(11, 27, 77, 0.05);
+  --qz-shadow-raised: 0 12px 28px rgba(11, 27, 77, 0.12), 0 4px 8px rgba(11, 27, 77, 0.06);
+  --qz-shadow-sheet: 0 -8px 32px rgba(11, 27, 77, 0.16);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --qz-brand-50: #15224A;
+  --qz-brand-100: #1C2D63;
+  --qz-brand-600: #5B8BFF;
+  --qz-brand-700: #7FA6FF;
+  --qz-brand-fill: #1C45C4;
+  --qz-saffron-50: #2E2210;
+  --qz-saffron-500: #FFB547;
+  --qz-saffron-700: #FFC979;
+  --qz-surface-0: #101A33;
+  --qz-surface-50: #0A1124;
+  --qz-surface-100: #18233F;
+  --qz-border: #2A3756;
+  --qz-border-strong: #5C6A8C;
+  --qz-ink: #E8EDFA;
+  --qz-ink-muted: #A3AFC9;
+  --qz-ink-inverse: #0A1124;
+  --qz-success-50: #10291B;
+  --qz-success-600: #4ADE80;
+  --qz-warning-50: #2D2210;
+  --qz-warning-600: #FBBF24;
+  --qz-danger-50: #2E1416;
+  --qz-danger-600: #F87171;
+  --qz-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --qz-shadow-raised: 0 12px 28px rgba(0, 0, 0, 0.5);
+  --qz-shadow-sheet: 0 -8px 32px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+@theme {
+  --color-*: initial;
+  --color-white: #FFFFFF;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-brand-50: var(--qz-brand-50);
+  --color-brand-100: var(--qz-brand-100);
+  --color-brand-600: var(--qz-brand-600);
+  --color-brand-700: var(--qz-brand-700);
+  --color-brand-fill: var(--qz-brand-fill);
+  --color-navy-900: var(--qz-navy-900);
+  --color-saffron-50: var(--qz-saffron-50);
+  --color-saffron-500: var(--qz-saffron-500);
+  --color-saffron-700: var(--qz-saffron-700);
+  --color-surface-0: var(--qz-surface-0);
+  --color-surface-50: var(--qz-surface-50);
+  --color-surface-100: var(--qz-surface-100);
+  --color-border: var(--qz-border);
+  --color-border-strong: var(--qz-border-strong);
+  --color-ink: var(--qz-ink);
+  --color-ink-muted: var(--qz-ink-muted);
+  --color-ink-inverse: var(--qz-ink-inverse);
+  --color-success-50: var(--qz-success-50);
+  --color-success-600: var(--qz-success-600);
+  --color-warning-50: var(--qz-warning-50);
+  --color-warning-600: var(--qz-warning-600);
+  --color-danger-50: var(--qz-danger-50);
+  --color-danger-600: var(--qz-danger-600);
+
+  --font-display: Poppins, "Segoe UI", system-ui, sans-serif;
+  --font-sans: Inter, "Segoe UI", system-ui, sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+
+  --text-display: 40px;
+  --text-display--line-height: 46px;
+  --text-h1: 30px;
+  --text-h1--line-height: 38px;
+  --text-h2: 22px;
+  --text-h2--line-height: 30px;
+  --text-h3: 18px;
+  --text-h3--line-height: 26px;
+  --text-body-lg: 17px;
+  --text-body-lg--line-height: 26px;
+  --text-body: 15px;
+  --text-body--line-height: 24px;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-label: 12px;
+  --text-label--line-height: 16px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 30px;
+  --radius-pill: 999px;
+
+  --shadow-card: var(--qz-shadow-card);
+  --shadow-raised: var(--qz-shadow-raised);
+  --shadow-sheet: var(--qz-shadow-sheet);
+
+  --breakpoint-xs: 375px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+
+  --container-content: 1240px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--qz-surface-50);
+    color: var(--qz-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 24px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Urdu: Nastaliq needs roughly twice the Latin line height. */
+  :root[lang="ur"] body {
+    font-family: var(--font-urdu);
+    font-size: 16px;
+    line-height: 2;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    margin: 0;
+  }
+
+  :root[lang="ur"] :is(h1, h2, h3, h4) {
+    font-family: var(--font-urdu);
+    line-height: 1.9;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--qz-brand-600);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: var(--container-content);
+  margin-inline: auto;
+  padding-inline: 16px;
+
+  @media (width >= 768px) {
+    padding-inline: 24px;
+  }
+}
+
+@keyframes qz-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* ---- Motion system: one easing, short distances, nothing that loops except ambient art. */
+@keyframes qz-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes qz-pop {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes qz-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes qz-shine {
+  from { transform: translateX(-120%) skewX(-20deg); }
+  to { transform: translateX(320%) skewX(-20deg); }
+}
+@keyframes qz-drift {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(18px, -14px); }
+}
+
+@keyframes qz-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes qz-bump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+@keyframes qz-wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-12deg); }
+  60% { transform: rotate(9deg); }
+}
+@keyframes qz-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+/* Route change: opacity only, so fixed bars inside pages keep their viewport positioning. */
+@utility animate-page {
+  animation: qz-fade 0.35s ease-out both;
+}
+@utility animate-bump {
+  animation: qz-bump 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@utility animate-wiggle {
+  animation: qz-wiggle 0.5s ease-in-out;
+}
+/* Loading placeholder sweep (use on skeleton blocks). */
+@utility skeleton {
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, var(--qz-surface-100) 25%, var(--qz-surface-50) 50%, var(--qz-surface-100) 75%);
+  background-size: 200% 100%;
+  animation: qz-shimmer 1.4s linear infinite;
+}
+
+@keyframes qz-chat {
+  from { opacity: 0; transform: translateY(16px) scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes qz-msg {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes qz-typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-5px); opacity: 1; }
+}
+@utility animate-chat {
+  animation: qz-chat 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@utility animate-msg {
+  animation: qz-msg 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@utility animate-typing {
+  animation: qz-typing 1s ease-in-out var(--d, 0ms) infinite;
+}
+
+/* Page-load entrance. Stagger with style="--d: 120ms". */
+@utility animate-rise {
+  animation: qz-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both;
+}
+@utility animate-pop {
+  animation: qz-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both;
+}
+@utility animate-spin-slow {
+  animation: qz-spin 60s linear infinite;
+}
+@utility animate-drift {
+  animation: qz-drift 14s ease-in-out infinite;
+}
+
+/* Scroll reveal: <Reveal> adds data-shown when the block enters the viewport. */
+.qz-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.qz-reveal[data-shown] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Light sweep across a card on hover. Parent needs `group relative overflow-hidden`. */
+.qz-shine::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.22), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+  pointer-events: none;
+}
+.qz-shine:hover::after {
+  animation: qz-shine 0.9s ease-out;
+}
+
+/*
+ * Staggered grids: put `qz-stagger` on the grid inside a <Reveal>; its cards cascade in one by one
+ * once the section is on screen.
+ */
+.qz-reveal .qz-stagger > * {
+  opacity: 0;
+  transform: translateY(18px) scale(0.98);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.qz-reveal[data-shown] .qz-stagger > * {
+  opacity: 1;
+  transform: none;
+}
+.qz-reveal[data-shown] .qz-stagger > :nth-child(2) { transition-delay: 60ms; }
+.qz-reveal[data-shown] .qz-stagger > :nth-child(3) { transition-delay: 120ms; }
+.qz-reveal[data-shown] .qz-stagger > :nth-child(4) { transition-delay: 180ms; }
+.qz-reveal[data-shown] .qz-stagger > :nth-child(5) { transition-delay: 240ms; }
+.qz-reveal[data-shown] .qz-stagger > :nth-child(6) { transition-delay: 300ms; }
+.qz-reveal[data-shown] .qz-stagger > :nth-child(7) { transition-delay: 360ms; }
+.qz-reveal[data-shown] .qz-stagger > :nth-child(n + 8) { transition-delay: 420ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .qz-reveal,
+  .qz-reveal .qz-stagger > * { opacity: 1; transform: none; }
+}

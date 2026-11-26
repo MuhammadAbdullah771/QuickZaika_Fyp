@@ -1,0 +1,99 @@
+{
+  "name": "Quick Zaika",
+  "version": 1,
+  "color": {
+    "themes": [{"id": "light", "name": "Light"}, {"id": "dark", "name": "Dark"}],
+    "tokens": [
+      {"name": "brand-50", "value": {"light": "#EEF3FF", "dark": "#15224A"}, "usage": "Tinted surface behind selected chips, active nav items and info banners."},
+      {"name": "brand-100", "value": {"light": "#DCE6FF", "dark": "#1C2D63"}, "usage": "Hover fill for brand-50 surfaces; selected table rows."},
+      {"name": "brand-600", "value": {"light": "#2866FF", "dark": "#5B8BFF"}, "usage": "Primary buttons, links, focus rings, active tab underline. White text on it passes 4.5:1 in light; use ink-inverse text on it in dark."},
+      {"name": "brand-700", "value": {"light": "#1E52E6", "dark": "#7FA6FF"}, "usage": "Hover and pressed state of brand-600."},
+      {"name": "navy-900", "value": {"light": "#0B1B4D", "dark": "#0B1B4D"}, "usage": "Brand navy. Logo wordmark, hero bands, rider and partner splash grounds. Same in both themes."},
+      {"name": "saffron-500", "value": {"light": "#FF9F1C", "dark": "#FFB547"}, "usage": "Accent: the Q tail. Place-order button, deal ribbons, rating stars, map route line. Text on it is always navy-900, never white."},
+      {"name": "saffron-700", "value": {"light": "#B45F00", "dark": "#FFC979"}, "usage": "Saffron as text: discount labels, 'Rs. 150 off' on white or surface-50."},
+      {"name": "saffron-50", "value": {"light": "#FFF4E3", "dark": "#2E2210"}, "usage": "Deal banners and coupon cards background."},
+      {"name": "surface-0", "value": {"light": "#FFFFFF", "dark": "#101A33"}, "usage": "Cards, sheets, header, inputs."},
+      {"name": "surface-50", "value": {"light": "#F6F8FC", "dark": "#0A1124"}, "usage": "Page background for every surface."},
+      {"name": "surface-100", "value": {"light": "#EDF1F8", "dark": "#18233F"}, "usage": "Muted fills: skeletons, disabled inputs, table header row, search field."},
+      {"name": "border", "value": {"light": "#DCE3EF", "dark": "#2A3756"}, "usage": "Hairlines and card outlines; dividers between list rows."},
+      {"name": "border-strong", "value": {"light": "#8E9BB8", "dark": "#5C6A8C"}, "usage": "Input and checkbox borders (3:1 against surface-0)."},
+      {"name": "ink", "value": {"light": "#0B1B4D", "dark": "#E8EDFA"}, "usage": "Headings and body text on surface-0 and surface-50."},
+      {"name": "ink-muted", "value": {"light": "#4F5D7A", "dark": "#A3AFC9"}, "usage": "Secondary text: descriptions, timestamps, helper text."},
+      {"name": "ink-inverse", "value": {"light": "#FFFFFF", "dark": "#0A1124"}, "usage": "Text on brand-600 and on danger/success fills."},
+      {"name": "success-600", "value": {"light": "#15803D", "dark": "#4ADE80"}, "usage": "Delivered status, wallet credit, online rider toggle, restaurant 'Open'."},
+      {"name": "success-50", "value": {"light": "#E8F7EE", "dark": "#10291B"}, "usage": "Background of success badges and toasts."},
+      {"name": "warning-600", "value": {"light": "#B45309", "dark": "#FBBF24"}, "usage": "Pending status, restaurant response countdown, low wallet balance."},
+      {"name": "warning-50", "value": {"light": "#FEF3E2", "dark": "#2D2210"}, "usage": "Background of warning badges."},
+      {"name": "danger-600", "value": {"light": "#DC2626", "dark": "#F87171"}, "usage": "Rejected, cancelled, delivery_failed; destructive buttons; form errors."},
+      {"name": "danger-50", "value": {"light": "#FDECEC", "dark": "#2E1416"}, "usage": "Background of danger badges and error banners."}
+    ]
+  },
+  "type": {
+    "fonts": [],
+    "families": {
+      "display": "Poppins, \"Segoe UI\", system-ui, sans-serif",
+      "sans": "Inter, \"Segoe UI\", system-ui, sans-serif",
+      "urdu": "\"Noto Nastaliq Urdu\", \"Jameel Noori Nastaleeq\", serif",
+      "mono": "\"JetBrains Mono\", Consolas, monospace"
+    },
+    "groups": [
+      {"name": "Display", "family": "display", "styles": [
+        {"name": "display", "fontSize": "40px", "lineHeight": "46px", "fontWeight": 800, "letterSpacing": "-0.02em", "sample": "Har zaika, minutes mein", "usage": "Hero headline on the storefront and splash screens. One per page. 30px under 640px."},
+        {"name": "h1", "fontSize": "30px", "lineHeight": "38px", "fontWeight": 700, "letterSpacing": "-0.015em", "sample": "Karachi Biryani House", "usage": "Page title: restaurant name, dashboard title."},
+        {"name": "h2", "fontSize": "22px", "lineHeight": "30px", "fontWeight": 700, "letterSpacing": "-0.01em", "sample": "Restaurants near you", "usage": "Section titles on home and menu pages."},
+        {"name": "h3", "fontSize": "18px", "lineHeight": "26px", "fontWeight": 600, "sample": "Order #QZ-24817", "usage": "Card titles, sheet titles, menu category headers."}
+      ]},
+      {"name": "Text", "family": "sans", "styles": [
+        {"name": "body-lg", "fontSize": "17px", "lineHeight": "26px", "fontWeight": 400, "sample": "Your rider is 4 minutes away.", "usage": "Lead paragraphs, empty states."},
+        {"name": "body", "fontSize": "15px", "lineHeight": "24px", "fontWeight": 400, "sample": "Chicken tikka, raita and naan.", "usage": "Default text in every surface."},
+        {"name": "body-sm", "fontSize": "13px", "lineHeight": "20px", "fontWeight": 400, "sample": "2.4 km · 25–35 min", "usage": "Meta lines, helper text, table cells in the admin panel."},
+        {"name": "label", "fontSize": "12px", "lineHeight": "16px", "fontWeight": 600, "letterSpacing": "0.06em", "sample": "DELIVERY FEE", "usage": "Uppercase labels, badges, column headers."},
+        {"name": "price", "fontSize": "16px", "lineHeight": "24px", "fontWeight": 700, "sample": "Rs. 1,250", "usage": "Prices and totals. Always with tabular-nums."}
+      ]},
+      {"name": "Urdu", "family": "urdu", "styles": [
+        {"name": "urdu-body", "fontSize": "17px", "lineHeight": "34px", "fontWeight": 400, "sample": "آپ کا آرڈر راستے میں ہے", "usage": "Urdu UI text (dir=rtl). Nastaliq needs about twice the line height of Latin text."}
+      ]},
+      {"name": "Data", "family": "mono", "styles": [
+        {"name": "code", "fontSize": "13px", "lineHeight": "20px", "fontWeight": 500, "sample": "QZ-24817 · PIN ••••", "usage": "Order numbers, coupon codes, delivery PIN entry."}
+      ]}
+    ]
+  },
+  "spacing": {
+    "tokens": [
+      {"name": "space-1", "value": "4px", "usage": "Icon-to-label gap, badge padding block."},
+      {"name": "space-2", "value": "8px", "usage": "Chip gaps, tight stacks."},
+      {"name": "space-3", "value": "12px", "usage": "Button padding inline (sm), list row padding."},
+      {"name": "space-4", "value": "16px", "usage": "Card padding on phones; minimum page gutter."},
+      {"name": "space-5", "value": "24px", "usage": "Card padding on tablet and up; gap between cards."},
+      {"name": "space-6", "value": "32px", "usage": "Gap between page sections on phones."},
+      {"name": "space-7", "value": "48px", "usage": "Gap between page sections on desktop."},
+      {"name": "space-8", "value": "64px", "usage": "Hero padding block on desktop."}
+    ]
+  },
+  "radius": {
+    "tokens": [
+      {"name": "radius-sm", "value": "8px", "usage": "Inputs, chips, badges, small thumbnails."},
+      {"name": "radius-md", "value": "12px", "usage": "Buttons, menu item images, dropdowns."},
+      {"name": "radius-lg", "value": "20px", "usage": "Cards, restaurant tiles, bottom sheets (top corners)."},
+      {"name": "radius-xl", "value": "30px", "usage": "Hero panels and the logo tile; matches the mark's corner at 120px."},
+      {"name": "radius-pill", "value": "999px", "usage": "Search field, segmented Delivery/Pick-up switch, avatar."}
+    ]
+  },
+  "shadow": {
+    "tokens": [
+      {"name": "shadow-card", "value": {"light": "0 1px 2px rgba(11,27,77,0.06), 0 2px 8px rgba(11,27,77,0.05)", "dark": "0 1px 2px rgba(0,0,0,0.4)"}, "usage": "Resting cards."},
+      {"name": "shadow-raised", "value": {"light": "0 12px 28px rgba(11,27,77,0.12), 0 4px 8px rgba(11,27,77,0.06)", "dark": "0 12px 28px rgba(0,0,0,0.5)"}, "usage": "Hovered cards, dropdowns, sticky cart bar."},
+      {"name": "shadow-sheet", "value": {"light": "0 -8px 32px rgba(11,27,77,0.16)", "dark": "0 -8px 32px rgba(0,0,0,0.6)"}, "usage": "Bottom sheets and mobile cart drawer."}
+    ]
+  },
+  "breakpoint": {
+    "note": "Mobile-first. Styles target phones by default; each breakpoint adds layout.",
+    "tokens": [
+      {"name": "bp-xs", "value": "375px", "usage": "Small phones and up: two-column cuisine chips."},
+      {"name": "bp-sm", "value": "640px", "usage": "Large phones: two restaurant cards per row."},
+      {"name": "bp-md", "value": "768px", "usage": "Tablets: sidebar filters appear, panels get a collapsed icon rail."},
+      {"name": "bp-lg", "value": "1024px", "usage": "Laptops: three cards per row, full sidebar in restaurant and admin panels."},
+      {"name": "bp-xl", "value": "1280px", "usage": "Desktop: content max-width 1240px, four cards per row."}
+    ]
+  }
+}
