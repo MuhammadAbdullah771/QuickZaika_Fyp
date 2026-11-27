@@ -48,8 +48,10 @@ export function Chip({
       type="button"
       aria-pressed={active}
       className={clsx(
-        'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-pill border px-3.5 text-body-sm font-semibold transition-colors',
-        active ? 'border-brand-600 bg-brand-600 text-ink-inverse' : 'border-border bg-surface-0 text-ink hover:border-border-strong',
+        'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-pill border px-3.5 text-body-sm font-semibold transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out-soft active:scale-95',
+        active
+          ? 'border-transparent bg-brand-600 bg-gradient-brand text-ink-inverse shadow-glow dark:text-white'
+          : 'border-border bg-surface-0 text-ink hover:-translate-y-px hover:border-brand-600/50 hover:text-brand-600 hover:shadow-card',
         className,
       )}
       {...rest}
@@ -74,7 +76,7 @@ export function Tag({ tone = 'neutral', children, className }: { tone?: 'neutral
 /* ------------------------------------------------------------------- Field */
 
 const control =
-  'w-full rounded-md border border-border-strong bg-surface-0 px-3.5 text-body text-ink placeholder:text-ink-muted/70 outline-none transition-colors focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 aria-[invalid=true]:border-danger-600 disabled:opacity-60'
+  'w-full rounded-md border border-border-strong bg-surface-0 px-3.5 text-body text-ink placeholder:text-ink-muted/70 outline-none transition-[border-color,box-shadow,background-color] duration-200 hover:border-brand-600/60 focus:border-brand-600 focus:shadow-[0_0_0_4px_color-mix(in_srgb,var(--qz-brand-600)_16%,transparent)] aria-[invalid=true]:border-danger-600 aria-[invalid=true]:focus:shadow-[0_0_0_4px_color-mix(in_srgb,var(--qz-danger-600)_16%,transparent)] disabled:opacity-60'
 
 interface FieldProps {
   label: string
@@ -106,7 +108,7 @@ export const Input = forwardRef<HTMLInputElement, FieldProps & InputHTMLAttribut
         {trailing && <div className="absolute inset-y-0 end-0 flex items-center pe-1.5">{trailing}</div>}
       </div>
       {(error || hint) && (
-        <p id={`${fid}-msg`} className={clsx('mt-1.5 text-body-sm', error ? 'text-danger-600' : 'text-ink-muted')}>
+        <p id={`${fid}-msg`} className={clsx('mt-1.5 text-body-sm', error ? 'animate-msg text-danger-600' : 'text-ink-muted')}>
           {error || hint}
         </p>
       )}
@@ -155,9 +157,17 @@ export function Toggle({ checked, onChange, label, description }: { checked: boo
         role="switch"
         aria-checked={checked}
         onClick={() => onChange(!checked)}
-        className={clsx('relative h-7 w-12 shrink-0 rounded-pill transition-colors', checked ? 'bg-brand-600' : 'bg-border-strong')}
+        className={clsx(
+          'relative h-7 w-12 shrink-0 rounded-pill transition-[background-color,box-shadow] duration-300',
+          checked ? 'bg-brand-600 bg-gradient-brand shadow-glow' : 'bg-border-strong',
+        )}
       >
-        <span className={clsx('absolute top-0.5 size-6 rounded-full bg-white shadow-card transition-all', checked ? 'start-[22px]' : 'start-0.5')} />
+        <span
+          className={clsx(
+            'absolute top-0.5 size-6 rounded-full bg-white shadow-[0_2px_6px_rgb(11_27_77/0.3)] transition-[inset-inline-start,width] duration-300 ease-spring',
+            checked ? 'start-[22px]' : 'start-0.5',
+          )}
+        />
       </button>
     </label>
   )
@@ -182,13 +192,16 @@ export function QuantityStepper({
   label: string
   className?: string
 }) {
-  const btn = clsx('grid place-items-center rounded-pill text-brand-600 hover:bg-brand-50 disabled:opacity-40', size === 'sm' ? 'size-8' : 'size-10')
+  const btn = clsx(
+    'grid place-items-center rounded-pill text-brand-600 transition-[background-color,color,transform] duration-150 hover:bg-brand-600 hover:text-white enabled:active:scale-85 disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-brand-600',
+    size === 'sm' ? 'size-8' : 'size-10',
+  )
   return (
-    <div role="group" aria-label={label} className={clsx('inline-flex items-center rounded-pill border border-border bg-surface-0', className)}>
+    <div role="group" aria-label={label} className={clsx('inline-flex items-center rounded-pill border border-brand-600/30 bg-surface-0 shadow-card', className)}>
       <button type="button" className={btn} onClick={() => onChange(value - 1)} disabled={value <= min} aria-label="−">
         <Minus className="size-4" />
       </button>
-      <span className={clsx('min-w-6 text-center font-semibold tabular', size === 'sm' ? 'text-body-sm' : 'text-body')} aria-live="polite">
+      <span key={value} className={clsx('min-w-6 animate-pop text-center font-semibold tabular', size === 'sm' ? 'text-body-sm' : 'text-body')} aria-live="polite">
         {value}
       </span>
       <button type="button" className={btn} onClick={() => onChange(value + 1)} disabled={value >= max} aria-label="+">
@@ -208,19 +221,23 @@ export function Skeleton({ className }: { className?: string }) {
 
 export function EmptyState({ icon, title, lead, action }: { icon: ReactNode; title: string; lead?: string; action?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center px-6 py-14 text-center">
-      <div className="mb-4 grid size-16 place-items-center rounded-full bg-brand-50 text-brand-600 [&>svg]:size-7">{icon}</div>
+    <div className="flex animate-rise flex-col items-center px-6 py-14 text-center">
+      <div className="relative mb-5 grid size-20 place-items-center">
+        <span className="absolute inset-0 rounded-full bg-brand-600/10 motion-safe:animate-ping [animation-duration:2.6s]" aria-hidden />
+        <span className="absolute inset-2 rounded-full bg-brand-50 ring-1 ring-brand-100" aria-hidden />
+        <span className="relative grid size-12 animate-float-soft place-items-center rounded-full bg-brand-600 bg-gradient-brand text-white shadow-glow [&>svg]:size-6">{icon}</span>
+      </div>
       <h3 className="text-h3 font-bold">{title}</h3>
       {lead && <p className="mt-1 max-w-sm text-body-sm text-ink-muted">{lead}</p>}
-      {action && <div className="mt-5">{action}</div>}
+      {action && <div className="mt-6">{action}</div>}
     </div>
   )
 }
 
 /* -------------------------------------------------------------------- Card */
 
-export function Card({ className, children, as: As = 'div' }: { className?: string; children: ReactNode; as?: 'div' | 'section' | 'article' }) {
-  return <As className={clsx('rounded-lg border border-border bg-surface-0 shadow-card', className)}>{children}</As>
+export function Card({ className, children, as: As = 'div', interactive }: { className?: string; children: ReactNode; as?: 'div' | 'section' | 'article'; interactive?: boolean }) {
+  return <As className={clsx('rounded-lg border border-border bg-surface-0 shadow-card', interactive && 'qz-lift', className)}>{children}</As>
 }
 
 /* ------------------------------------------------------------------ Avatar */
@@ -249,13 +266,13 @@ export function Avatar({ src, name, size = 40 }: { src?: string | null; name: st
 
 export function Alert({ tone = 'danger', children }: { tone?: 'danger' | 'success' | 'warning' | 'brand'; children: ReactNode }) {
   const tones = {
-    danger: 'bg-danger-50 text-danger-600',
-    success: 'bg-success-50 text-success-600',
-    warning: 'bg-warning-50 text-warning-600',
-    brand: 'bg-brand-50 text-brand-600',
+    danger: 'bg-danger-50 text-danger-600 border-danger-600',
+    success: 'bg-success-50 text-success-600 border-success-600',
+    warning: 'bg-warning-50 text-warning-600 border-warning-600',
+    brand: 'bg-brand-50 text-brand-600 border-brand-600',
   }
   return (
-    <div role={tone === 'danger' ? 'alert' : 'status'} className={clsx('rounded-md px-4 py-3 text-body-sm font-medium', tones[tone])}>
+    <div role={tone === 'danger' ? 'alert' : 'status'} className={clsx('animate-msg rounded-md border-s-4 px-4 py-3 text-body-sm font-medium', tones[tone])}>
       {children}
     </div>
   )

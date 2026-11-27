@@ -42,9 +42,17 @@
   --qz-warning-600: #B45309;
   --qz-danger-50: #FDECEC;
   --qz-danger-600: #DC2626;
-  --qz-shadow-card: 0 1px 2px rgba(11, 27, 77, 0.06), 0 2px 8px rgba(11, 27, 77, 0.05);
-  --qz-shadow-raised: 0 12px 28px rgba(11, 27, 77, 0.12), 0 4px 8px rgba(11, 27, 77, 0.06);
+  --qz-shadow-card: 0 1px 2px rgba(11, 27, 77, 0.05), 0 4px 14px -4px rgba(11, 27, 77, 0.08);
+  --qz-shadow-raised: 0 18px 40px -12px rgba(11, 27, 77, 0.2), 0 6px 12px -6px rgba(11, 27, 77, 0.1);
   --qz-shadow-sheet: 0 -8px 32px rgba(11, 27, 77, 0.16);
+  --qz-shadow-glow: 0 10px 28px -8px rgba(40, 102, 255, 0.55);
+  --qz-shadow-glow-saffron: 0 10px 28px -8px rgba(255, 159, 28, 0.6);
+  --qz-shadow-hover: 0 24px 48px -16px rgba(30, 82, 230, 0.32), 0 8px 16px -8px rgba(11, 27, 77, 0.12);
+  --qz-gradient-brand: linear-gradient(135deg, #3B7BFF 0%, #2866FF 45%, #1A47D6 100%);
+  --qz-gradient-saffron: linear-gradient(135deg, #FFB23F 0%, #FF9F1C 55%, #FF8A00 100%);
+  --qz-gradient-text: linear-gradient(100deg, #FFC24D 0%, #FF9F1C 40%, #FFD27A 60%, #FF9F1C 100%);
+  --qz-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --qz-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   color-scheme: light;
 }
 
@@ -71,9 +79,14 @@
   --qz-warning-600: #FBBF24;
   --qz-danger-50: #2E1416;
   --qz-danger-600: #F87171;
-  --qz-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --qz-shadow-raised: 0 12px 28px rgba(0, 0, 0, 0.5);
+  --qz-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.02);
+  --qz-shadow-raised: 0 18px 40px -12px rgba(0, 0, 0, 0.7), 0 6px 12px -6px rgba(0, 0, 0, 0.4);
   --qz-shadow-sheet: 0 -8px 32px rgba(0, 0, 0, 0.6);
+  --qz-shadow-glow: 0 10px 30px -8px rgba(91, 139, 255, 0.5);
+  --qz-shadow-glow-saffron: 0 10px 30px -8px rgba(255, 181, 71, 0.45);
+  --qz-shadow-hover: 0 24px 48px -16px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(91, 139, 255, 0.25);
+  --qz-gradient-brand: linear-gradient(135deg, #4F86FF 0%, #2E62F0 50%, #1C45C4 100%);
+  --qz-gradient-saffron: linear-gradient(135deg, #FFC56B 0%, #FFB547 55%, #FF9F1C 100%);
   color-scheme: dark;
 }
 
@@ -137,6 +150,12 @@
   --shadow-card: var(--qz-shadow-card);
   --shadow-raised: var(--qz-shadow-raised);
   --shadow-sheet: var(--qz-shadow-sheet);
+  --shadow-glow: var(--qz-shadow-glow);
+  --shadow-glow-saffron: var(--qz-shadow-glow-saffron);
+  --shadow-hover: var(--qz-shadow-hover);
+
+  --ease-out-soft: var(--qz-ease-out);
+  --ease-spring: var(--qz-ease-spring);
 
   --breakpoint-xs: 375px;
   --breakpoint-sm: 640px;
@@ -150,6 +169,38 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    scrollbar-width: thin;
+    scrollbar-color: var(--qz-border-strong) transparent;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--qz-brand-600) 22%, transparent);
+    color: inherit;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: var(--qz-border-strong) padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--qz-ink-muted) padding-box;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  img {
+    -webkit-user-drag: none;
   }
 
   body {
@@ -188,6 +239,7 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
   }
@@ -357,4 +409,293 @@
 @media (prefers-reduced-motion: reduce) {
   .qz-reveal,
   .qz-reveal .qz-stagger > * { opacity: 1; transform: none; }
+}
+
+/* ---- Polish layer: gradients, glows, overlays and micro-interactions. */
+
+@keyframes qz-gradient-pan {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes qz-float-soft {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(-1.5deg); }
+}
+@keyframes qz-heart {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.35); }
+  45% { transform: scale(0.9); }
+  70% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+@keyframes qz-burst {
+  from { opacity: 0.7; transform: scale(0.4); }
+  to { opacity: 0; transform: scale(1.9); }
+}
+@keyframes qz-sheet-up {
+  from { opacity: 0; transform: translateY(32px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes qz-drawer-end {
+  from { transform: translateX(100%); }
+  to { transform: none; }
+}
+@keyframes qz-drawer-start {
+  from { transform: translateX(-100%); }
+  to { transform: none; }
+}
+@keyframes qz-menu {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes qz-grow-y {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes qz-grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes qz-pulse-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--qz-brand-600) 45%, transparent); }
+  70% { box-shadow: 0 0 0 12px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+@keyframes qz-blob {
+  0%, 100% { border-radius: 42% 58% 62% 38% / 45% 42% 58% 55%; transform: translate(0, 0) rotate(0deg); }
+  33% { border-radius: 58% 42% 38% 62% / 55% 58% 42% 45%; transform: translate(24px, -18px) rotate(40deg); }
+  66% { border-radius: 38% 62% 55% 45% / 62% 38% 62% 38%; transform: translate(-16px, 14px) rotate(-30deg); }
+}
+
+@utility animate-float-soft {
+  animation: qz-float-soft 5s ease-in-out var(--d, 0ms) infinite;
+}
+@utility animate-heart {
+  animation: qz-heart 0.6s var(--qz-ease-out);
+}
+@utility animate-burst {
+  animation: qz-burst 0.6s var(--qz-ease-out) forwards;
+}
+@utility animate-sheet {
+  animation: qz-sheet-up 0.38s var(--qz-ease-out) both;
+}
+@utility animate-drawer-end {
+  animation: qz-drawer-end 0.38s var(--qz-ease-out) both;
+  &:where([dir="rtl"], [dir="rtl"] *) { animation-name: qz-drawer-start; }
+}
+@utility animate-drawer-start {
+  animation: qz-drawer-start 0.32s var(--qz-ease-out) both;
+  &:where([dir="rtl"], [dir="rtl"] *) { animation-name: qz-drawer-end; }
+}
+@utility animate-menu {
+  transform-origin: top right;
+  animation: qz-menu 0.22s var(--qz-ease-out) both;
+  &:where([dir="rtl"], [dir="rtl"] *) { transform-origin: top left; }
+}
+@utility animate-grow-y {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: qz-grow-y 0.7s var(--qz-ease-out) var(--d, 0ms) both;
+}
+@utility animate-grow-x {
+  transform-origin: left;
+  animation: qz-grow-x 0.9s var(--qz-ease-out) var(--d, 0ms) both;
+  &:where([dir="rtl"], [dir="rtl"] *) { transform-origin: right; }
+}
+@utility animate-pulse-ring {
+  animation: qz-pulse-ring 2s ease-out infinite;
+}
+@utility animate-blob {
+  animation: qz-blob 18s ease-in-out infinite;
+}
+
+/* Brand gradient fills. */
+@utility bg-gradient-brand {
+  background-image: var(--qz-gradient-brand);
+}
+@utility bg-gradient-saffron {
+  background-image: var(--qz-gradient-saffron);
+}
+
+/* Animated saffron gradient text for hero highlights. */
+@utility text-gradient-saffron {
+  background-image: var(--qz-gradient-text);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: qz-gradient-pan 6s ease-in-out infinite;
+}
+
+/* Hero backdrop: layered radial glows over the brand blue, plus a faint dot grid. */
+.qz-hero-mesh {
+  background-color: var(--qz-brand-fill);
+  background-image:
+    radial-gradient(60% 80% at 85% 10%, rgb(255 255 255 / 0.16), transparent 60%),
+    radial-gradient(50% 70% at 10% 100%, rgb(11 27 77 / 0.45), transparent 65%),
+    radial-gradient(40% 50% at 60% 60%, rgb(255 159 28 / 0.14), transparent 70%),
+    linear-gradient(135deg, #3574FF 0%, var(--qz-brand-fill) 45%, #1A44CC 100%);
+}
+:root[data-theme="dark"] .qz-hero-mesh {
+  background-image:
+    radial-gradient(60% 80% at 85% 10%, rgb(91 139 255 / 0.22), transparent 60%),
+    radial-gradient(50% 70% at 10% 100%, rgb(0 0 0 / 0.45), transparent 65%),
+    radial-gradient(40% 50% at 60% 60%, rgb(255 181 71 / 0.1), transparent 70%),
+    linear-gradient(135deg, #2350D6 0%, var(--qz-brand-fill) 45%, #12308F 100%);
+}
+.qz-dots {
+  background-image: radial-gradient(rgb(255 255 255 / 0.22) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at 70% 30%, #000 0%, transparent 70%);
+}
+
+/* Frosted glass surface for floating chips and headers. */
+.qz-glass {
+  background: color-mix(in srgb, var(--qz-surface-0) 78%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+}
+
+/* Interactive card: lifts with a tinted shadow and a brand-tinted border. */
+.qz-lift {
+  transition: transform 0.35s var(--qz-ease-out), box-shadow 0.35s var(--qz-ease-out), border-color 0.35s var(--qz-ease-out);
+}
+@media (hover: hover) {
+  .qz-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--qz-shadow-hover);
+    border-color: color-mix(in srgb, var(--qz-brand-600) 35%, var(--qz-border));
+  }
+}
+
+/* Spotlight that follows the pointer (set --mx/--my from JS). Parent needs `relative overflow-hidden`. */
+.qz-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--qz-brand-600) 12%, transparent), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: 0;
+}
+.qz-spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Animated underline for text links and nav items. */
+.qz-underline {
+  position: relative;
+}
+.qz-underline::after {
+  content: "";
+  position: absolute;
+  inset-inline: 12px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+  transform: scaleX(0);
+  transition: transform 0.3s var(--qz-ease-out);
+}
+.qz-underline:hover::after {
+  transform: scaleX(1);
+}
+
+/* Image overlay that darkens the bottom of a card photo for legibility. */
+.qz-scrim {
+  background: linear-gradient(to top, rgb(11 27 77 / 0.55), rgb(11 27 77 / 0.05) 55%, transparent);
+}
+
+/* ---- First-visit welcome intro and branded loader. */
+
+@keyframes qz-ripple {
+  from { opacity: 0.55; transform: scale(0.6); }
+  to { opacity: 0; transform: scale(1.9); }
+}
+@keyframes qz-orbit {
+  to { transform: rotate(360deg); }
+}
+@keyframes qz-orbit-counter {
+  to { transform: rotate(-360deg); }
+}
+@keyframes qz-mascot-in {
+  0% { opacity: 0; transform: translateY(40px) scale(0.4) rotate(-12deg); }
+  60% { opacity: 1; transform: translateY(-8px) scale(1.08) rotate(4deg); }
+  80% { transform: translateY(2px) scale(0.97) rotate(-1deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes qz-letter {
+  from { opacity: 0; transform: translateY(0.6em) rotate(8deg); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes qz-orbit-in {
+  from { opacity: 0; transform: scale(0.3); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes qz-confetti {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+  100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(0.6); }
+}
+@keyframes qz-bounce-dot {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.35; }
+  40% { transform: translateY(-8px); opacity: 1; }
+}
+@keyframes qz-loader-bar {
+  0% { transform: translateX(-100%) scaleX(0.3); }
+  50% { transform: translateX(10%) scaleX(0.6); }
+  100% { transform: translateX(100%) scaleX(0.3); }
+}
+@keyframes qz-dash {
+  to { stroke-dashoffset: 0; }
+}
+
+@utility animate-ripple {
+  animation: qz-ripple 2.4s var(--qz-ease-out) var(--d, 0ms) infinite;
+}
+@utility animate-orbit {
+  animation: qz-orbit 22s linear infinite;
+}
+@utility animate-orbit-counter {
+  animation: qz-orbit-counter 22s linear infinite;
+}
+@utility animate-mascot-in {
+  animation: qz-mascot-in 0.9s var(--qz-ease-out) var(--d, 0ms) both;
+}
+@utility animate-letter {
+  display: inline-block;
+  animation: qz-letter 0.6s var(--qz-ease-out) var(--d, 0ms) both;
+}
+@utility animate-orbit-in {
+  animation: qz-orbit-in 0.7s var(--qz-ease-spring) var(--d, 0ms) both;
+}
+@utility animate-confetti {
+  animation: qz-confetti 1.3s cubic-bezier(0.15, 0.6, 0.35, 1) var(--d, 0ms) forwards;
+}
+@utility animate-bounce-dot {
+  animation: qz-bounce-dot 1.1s ease-in-out var(--d, 0ms) infinite;
+}
+@utility animate-loader-bar {
+  animation: qz-loader-bar 1.2s ease-in-out infinite;
+}
+@utility animate-dash {
+  animation: qz-dash 1.6s var(--qz-ease-out) var(--d, 0ms) both;
+}
+
+/* Welcome overlay closes with a circular wipe toward the centre. */
+.qz-curtain {
+  clip-path: circle(150% at 50% 50%);
+  transition: clip-path 0.75s cubic-bezier(0.7, 0, 0.3, 1), opacity 0.75s ease;
+}
+.qz-curtain[data-leaving] {
+  clip-path: circle(0% at 50% 50%);
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qz-curtain { transition: opacity 0.2s; clip-path: none; }
+  .qz-curtain[data-leaving] { opacity: 0; clip-path: none; }
+  .qz-lift:hover { transform: none; }
+  .text-gradient-saffron { animation: none; }
 }

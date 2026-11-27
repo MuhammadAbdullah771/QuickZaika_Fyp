@@ -16,6 +16,7 @@
     "menu": "Menu",
     "close": "Close",
     "skip": "Skip to content",
+    "backToTop": "Back to top",
     "signUp": "Sign up",
     "shops": "Grocery & shops"
   },
@@ -50,10 +51,13 @@
     "ctaRiderLead": "Flexible hours, weekly payouts. All you need is a bike and a smartphone.",
     "heroOnWay": "On the way",
     "heroRider": "Bilal is 6 min away",
+    "heroKicker": "Fresh from local kitchens near you",
+    "go": "Go",
     "heroRating": "Average rating",
     "heroOrders": "orders delivered",
     "heroDish": "Lahori Nihari",
     "howTitle": "How Quick Zaika works",
+    "howLead": "Three steps from craving to doorstep.",
     "how1Title": "Pick a kitchen",
     "how1Lead": "Browse menus from restaurants and home chefs near you.",
     "how2Title": "Order in a few taps",
@@ -1502,5 +1506,14 @@
       "suggest": "Feeling hungry? These are the top-rated kitchens today:",
       "fallback": "I didn't quite get that 🤔 Try a dish name like \"karahi\", or tap one of the quick options below."
     }
+  },
+  "welcome": {
+    "label": "Welcome to Quick Zaika",
+    "tagline": "Har zaika, minutes mein",
+    "title": "Welcome aboard!",
+    "lead": "Hot food and daily essentials from the best local kitchens, at your door in minutes.",    "perkTrack": "Live rider tracking",
+    "start": "Start exploring",
+    "signup": "Create a free account",
+    "skip": "Skip"
   }
 }

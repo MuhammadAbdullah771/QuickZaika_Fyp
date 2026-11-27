@@ -3,9 +3,9 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { clsx } from 'clsx'
-import { ArrowRight, Banknote, Bike, ChefHat, ChevronLeft, ChevronRight, MapPin, Megaphone, RotateCcw, Search, ShoppingBasket, Star, Store, Timer } from 'lucide-react'
+import { ArrowRight, Banknote, Bike, ChefHat, ChevronLeft, ChevronRight, MapPin, Megaphone, RotateCcw, Search, ShoppingBag, ShoppingBasket, Star, Store, Timer } from 'lucide-react'
 import { useSession } from '@/features/auth/session'
-import { Button } from '@/components/ui/Button'
+import { Button, buttonClass } from '@/components/ui/Button'
 import { FoodImage } from '@/components/ui/FoodImage'
 import { Logo } from '@/components/ui/Logo'
 import { Skeleton } from '@/components/ui/primitives'
@@ -19,6 +19,17 @@ import { Reveal } from '@/components/ui/Reveal'
 import { AdTag, RestaurantCard, RestaurantCardSkeleton } from './RestaurantCard'
 
 const ROW_ITEM = 'w-[78%] shrink-0 snap-start sm:w-[44%] lg:w-[calc(25%-12px)]'
+
+// Section title with a short brand-to-saffron accent bar on the start side.
+const HEADING =
+  "relative ps-3.5 text-h2 font-bold tracking-[-0.01em] before:absolute before:inset-y-1.5 before:start-0 before:w-1.5 before:rounded-pill before:bg-gradient-to-b before:from-brand-600 before:to-saffron-500 before:content-['']"
+
+/** Feeds the pointer position to `.qz-spotlight` so its glow follows the cursor. */
+const spotlight = (e: React.PointerEvent<HTMLElement>) => {
+  const r = e.currentTarget.getBoundingClientRect()
+  e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`)
+  e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`)
+}
 const RESTAURANT_BY_ID = new Map(RESTAURANTS.map((r) => [r.id, r]))
 
 const SERVICES = [
@@ -68,19 +79,33 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-brand-fill text-white">
-        <div className="pointer-events-none absolute -end-32 -top-40 size-[520px] animate-drift rounded-full bg-white/[0.07]" aria-hidden />
-        <div className="pointer-events-none absolute -bottom-48 start-1/3 size-[420px] rounded-full bg-navy-900/20" aria-hidden />
+      <section className="qz-hero-mesh relative overflow-hidden text-white">
+        <div className="qz-dots pointer-events-none absolute inset-0" aria-hidden />
+        <div className="pointer-events-none absolute -end-32 -top-40 size-[520px] animate-blob bg-white/[0.08] blur-[2px]" aria-hidden />
+        <div className="pointer-events-none absolute -bottom-48 start-1/3 size-[420px] animate-blob rounded-full bg-navy-900/25 [animation-delay:-6s]" aria-hidden />
+        <div className="pointer-events-none absolute top-1/3 -start-24 size-64 animate-drift rounded-full bg-saffron-500/15 blur-3xl" aria-hidden />
         <div className="container-page relative grid items-center gap-8 pt-10 pb-20 md:pt-12 lg:grid-cols-[1.1fr_1fr] lg:pt-14 lg:pb-24">
           <div className="max-w-xl">
-            <h1 className="animate-rise font-display text-[34px] leading-[42px] font-extrabold tracking-[-0.02em] sm:text-[52px] sm:leading-[60px]">
-              {titleHead} <span className="whitespace-nowrap text-saffron-500">{titleTail}</span>
+            <p className="mb-4 inline-flex animate-rise items-center gap-2 rounded-pill border border-white/20 bg-white/10 py-1 ps-1 pe-3 text-label font-semibold backdrop-blur-sm">
+              <span className="relative grid size-5 place-items-center rounded-full bg-saffron-500 text-navy-900">
+                <span className="absolute inset-0 animate-ping rounded-full bg-saffron-500/60" aria-hidden />
+                <Bike className="relative size-3" aria-hidden />
+              </span>
+              {t('home.heroKicker')}
+            </p>
+            <h1 className="animate-rise font-display text-[34px] leading-[42px] font-extrabold tracking-[-0.02em] drop-shadow-[0_2px_12px_rgb(11_27_77/0.25)] sm:text-[52px] sm:leading-[60px]" style={{ '--d': '60ms' } as React.CSSProperties}>
+              {titleHead} <span className="text-gradient-saffron whitespace-nowrap">{titleTail}</span>
             </h1>
-            <p className="mt-3 max-w-lg animate-rise text-body-lg text-white/85" style={{ '--d': '90ms' } as React.CSSProperties}>{t('home.lead')}</p>
+            <p className="mt-3 max-w-lg animate-rise text-body-lg text-white/85" style={{ '--d': '120ms' } as React.CSSProperties}>{t('home.lead')}</p>
 
-            <form style={{ '--d': '180ms' } as React.CSSProperties} className="mt-7 animate-rise rounded-lg bg-surface-0 p-3 text-ink shadow-raised" role="search" onSubmit={submit}>
+            <form
+              style={{ '--d': '200ms' } as React.CSSProperties}
+              className="mt-7 animate-rise rounded-xl bg-surface-0 p-3 text-ink shadow-[0_24px_60px_-20px_rgb(11_27_77/0.55)] ring-1 ring-white/40 transition-shadow duration-300 focus-within:shadow-[0_24px_60px_-16px_rgb(11_27_77/0.6),0_0_0_6px_rgb(255_255_255/0.18)]"
+              role="search"
+              onSubmit={submit}
+            >
               {address && (
-                <Link to="/account?tab=addresses" className="mb-2 flex items-center gap-2 rounded-md px-2 py-1.5 text-body-sm hover:bg-surface-100">
+                <Link to="/account?tab=addresses" className="mb-2 flex items-center gap-2 rounded-md px-2 py-1.5 text-body-sm transition-colors hover:bg-surface-100">
                   <MapPin className="size-4 shrink-0 text-brand-600" aria-hidden />
                   <span className="text-ink-muted">{t('home.deliverTo')}</span>
                   <span className="truncate font-semibold">
@@ -93,24 +118,24 @@ export default function HomePage() {
                 <label className="sr-only" htmlFor="qz-search">
                   {t('home.searchPlaceholder')}
                 </label>
-                <div className="relative flex-1">
-                  <Search className="pointer-events-none absolute start-3.5 top-1/2 size-5 -translate-y-1/2 text-ink-muted" aria-hidden />
+                <div className="group/search relative flex-1">
+                  <Search className="pointer-events-none absolute start-3.5 top-1/2 size-5 -translate-y-1/2 text-ink-muted transition-[color,transform] duration-300 group-focus-within/search:scale-110 group-focus-within/search:text-brand-600" aria-hidden />
                   <input
                     id="qz-search"
                     type="search"
                     value={q}
                     onChange={(e) => setQ(e.target.value)}
                     placeholder={t('home.searchPlaceholder')}
-                    className="h-12 w-full rounded-md border border-border-strong bg-surface-0 ps-11 pe-3 text-body outline-none placeholder:text-ink-muted focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20"
+                    className="h-12 w-full rounded-md border border-border bg-surface-50 ps-11 pe-3 text-body outline-none transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-ink-muted hover:border-border-strong focus:border-brand-600 focus:bg-surface-0 focus:shadow-[0_0_0_4px_color-mix(in_srgb,var(--qz-brand-600)_16%,transparent)]"
                   />
                 </div>
-                <Button variant="accent" size="lg" type="submit" className="h-12 rounded-md px-7">
+                <Button variant="accent" size="lg" type="submit" className="h-12 rounded-md px-7" icon={<Search className="size-5" aria-hidden />}>
                   {t('home.find')}
                 </Button>
               </div>
             </form>
 
-            <ul style={{ '--d': '260ms' } as React.CSSProperties} className="mt-5 flex animate-rise flex-wrap gap-x-5 gap-y-2 text-body-sm font-medium text-white/85">
+            <ul style={{ '--d': '280ms' } as React.CSSProperties} className="mt-5 flex animate-rise flex-wrap gap-2 text-body-sm font-medium text-white/90">
               {(
                 [
                   [Banknote, 'home.perkCod'],
@@ -118,7 +143,7 @@ export default function HomePage() {
                   [Store, 'home.perkLocal'],
                 ] as const
               ).map(([I, key]) => (
-                <li key={key} className="inline-flex items-center gap-1.5">
+                <li key={key} className="inline-flex items-center gap-1.5 rounded-pill border border-white/15 bg-white/10 px-3 py-1 backdrop-blur-sm transition-colors hover:bg-white/15">
                   <I className="size-4 text-saffron-500" aria-hidden />
                   {t(key)}
                 </li>
@@ -137,7 +162,8 @@ export default function HomePage() {
             <li key={s.to} style={{ '--d': `${300 + i * 80}ms` } as React.CSSProperties} className={clsx('animate-rise', i === 0 && 'col-span-2 lg:col-span-1')}>
               <Link
                 to={s.to}
-                className="group relative flex h-full min-h-32 overflow-hidden rounded-xl border border-border bg-surface-0 p-4 shadow-raised transition duration-300 hover:-translate-y-1 hover:border-brand-600/40 hover:shadow-[0_18px_40px_-18px_rgb(30_80_220/0.45)] md:min-h-40 md:p-5"
+                onPointerMove={spotlight}
+                className="qz-spotlight group relative flex h-full min-h-32 overflow-hidden rounded-xl border border-border bg-surface-0 p-4 shadow-raised transition duration-300 ease-out-soft hover:-translate-y-1.5 hover:border-brand-600/40 hover:shadow-hover md:min-h-40 md:p-5"
               >
                 <span className="relative z-10 flex max-w-[62%] flex-col">
                   <span className="flex items-center gap-1.5 text-body font-extrabold md:text-h3">
@@ -145,8 +171,9 @@ export default function HomePage() {
                     {s.isNew && <span className="rounded-pill bg-saffron-500 px-1.5 text-[10px] leading-4 font-bold text-navy-900 uppercase">{t('vertical.new')}</span>}
                   </span>
                   <span className="mt-0.5 text-body-sm text-ink-muted">{t(s.lead)}</span>
-                  <span className="mt-auto inline-flex size-8 items-center justify-center rounded-full bg-brand-600 text-white transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1">
-                    <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
+                  <span className="mt-auto inline-flex h-8 w-8 items-center justify-center gap-1.5 overflow-hidden rounded-full bg-brand-600 bg-gradient-brand text-white shadow-glow transition-all duration-300 ease-out-soft group-hover:w-[4.5rem]">
+                    <span className="max-w-0 overflow-hidden text-label font-bold whitespace-nowrap opacity-0 transition-all duration-300 group-hover:max-w-10 group-hover:opacity-100">{t('home.go')}</span>
+                    <ArrowRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden />
                   </span>
                 </span>
                 <img
@@ -154,7 +181,7 @@ export default function HomePage() {
                   alt=""
                   loading="lazy"
                   className={clsx(
-                    'absolute -end-6 -bottom-6 rounded-full object-cover shadow-raised ring-4 ring-surface-0 transition-transform duration-500 group-hover:scale-105',
+                    'absolute -end-6 -bottom-6 rounded-full object-cover shadow-raised ring-4 ring-surface-0 transition-transform duration-700 ease-out-soft group-hover:scale-110 group-hover:-rotate-6',
                     i === 0 ? 'size-36 md:size-44' : 'size-24 md:size-32',
                   )}
                 />
@@ -166,8 +193,12 @@ export default function HomePage() {
 
       <div className="container-page space-y-12 py-8 md:py-10">
         {active && (
-          <Link to={`/orders/${active.order_number}`} className="flex items-center gap-4 rounded-lg border border-brand-100 bg-brand-50 p-4 transition-colors hover:border-brand-600">
-            <span className="relative grid size-12 shrink-0 place-items-center rounded-full bg-brand-600 text-ink-inverse">
+          <Link
+            to={`/orders/${active.order_number}`}
+            className="qz-lift group relative flex items-center gap-4 overflow-hidden rounded-lg border border-brand-100 bg-gradient-to-r from-brand-50 to-surface-0 p-4 dark:border-brand-600/30"
+          >
+            <span className="absolute inset-y-0 start-0 w-1 bg-gradient-to-b from-brand-600 to-saffron-500" aria-hidden />
+            <span className="relative grid size-12 shrink-0 place-items-center rounded-full bg-brand-600 bg-gradient-brand text-white shadow-glow">
               <span className="absolute inset-0 animate-ping rounded-full bg-brand-600/40" aria-hidden />
               <Bike className="relative size-6" aria-hidden />
             </span>
@@ -176,7 +207,7 @@ export default function HomePage() {
               <span className="block truncate font-semibold">{name(active.restaurant)}</span>
             </span>
             <StatusBadge status={active.status} className="hidden xs:inline-flex" />
-            <ChevronRight className="size-5 shrink-0 text-ink-muted rtl:rotate-180" aria-hidden />
+            <ChevronRight className="size-5 shrink-0 text-ink-muted transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden />
           </Link>
         )}
 
@@ -226,6 +257,8 @@ export default function HomePage() {
             ))}
           </ul>
         </Reveal>
+
+        <HowItWorks />
 
         {/* Sponsored restaurants (featured listing ads) */}
         {(sponsored.data?.length ?? 0) > 0 && (
@@ -293,7 +326,9 @@ export default function HomePage() {
 
         {/* Grocery & shops teaser */}
         <Reveal as="section" aria-labelledby="h-grocery" className="relative overflow-hidden rounded-xl bg-gradient-to-br from-brand-fill to-navy-900 text-white">
-          <div className="grid gap-6 p-5 md:grid-cols-[1fr_1.4fr] md:items-center md:p-8">
+          <div className="qz-dots pointer-events-none absolute inset-0" aria-hidden />
+        <div className="pointer-events-none absolute -end-20 -top-20 size-72 animate-blob bg-saffron-500/20 blur-2xl" aria-hidden />
+        <div className="relative grid gap-6 p-5 md:grid-cols-[1fr_1.4fr] md:items-center md:p-8">
             <div>
               <p className="inline-flex items-center gap-2 rounded-pill bg-white/10 px-3 py-1 text-label font-bold tracking-wide uppercase">
                 <ShoppingBasket className="size-4 text-saffron-500" aria-hidden />
@@ -303,7 +338,7 @@ export default function HomePage() {
                 {t('home.groceryTitle')}
               </h2>
               <p className="mt-1 text-body text-white/75">{t('home.groceryLead')}</p>
-              <Link to="/shops" className="mt-5 inline-flex h-11 items-center gap-2 rounded-md bg-saffron-500 px-5 font-bold text-navy-900 hover:brightness-105">
+              <Link to="/shops" className={buttonClass('accent', 'md', 'mt-5 font-bold')}>
                 {t('home.groceryCta')}
                 <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
               </Link>
@@ -387,10 +422,12 @@ function HeroVisual() {
   const { t } = useTranslation()
   return (
     <div className="relative mx-auto hidden h-[360px] w-full max-w-[480px] animate-pop text-ink sm:block" style={{ '--d': '150ms' } as React.CSSProperties} aria-hidden>
-      <div className="absolute end-0 top-0 size-[320px] overflow-hidden rounded-full shadow-raised ring-[10px] ring-surface-0">
+      <div className="absolute end-[-10px] top-[-10px] size-[340px] animate-spin-slow rounded-full border-2 border-dashed border-white/25" />
+      <div className="absolute end-6 top-10 size-[280px] rounded-full bg-saffron-500/30 blur-3xl" />
+      <div className="absolute end-0 top-0 size-[320px] overflow-hidden rounded-full shadow-[0_30px_60px_-20px_rgb(11_27_77/0.6)] ring-[10px] ring-surface-0">
         <img src="/images/food/hero-biryani.webp" alt="" className="size-full scale-110 animate-spin-slow object-cover" fetchPriority="high" />
       </div>
-      <div className="absolute start-[38%] -top-2 size-[112px] overflow-hidden rounded-full shadow-raised ring-[6px] ring-surface-0">
+      <div className="absolute start-[38%] -top-2 size-[112px] animate-float-soft overflow-hidden rounded-full shadow-raised ring-[6px] ring-surface-0" style={{ '--d': '-2s' } as React.CSSProperties}>
         <img src="/images/food/seekh-kabab.webp" alt="" className="size-full object-cover" />
       </div>
       <img
@@ -398,7 +435,7 @@ function HeroVisual() {
         alt=""
         className="absolute start-0 bottom-0 w-[260px] drop-shadow-[0_18px_24px_rgba(11,27,63,0.25)] motion-safe:animate-[qz-float_6s_ease-in-out_infinite]"
       />
-      <div className="absolute end-2 bottom-6 flex items-center gap-2.5 rounded-lg bg-surface-0 p-3 pe-4 shadow-raised">
+      <div className="qz-glass absolute end-2 bottom-6 flex animate-float-soft items-center gap-2.5 rounded-lg border border-white/60 p-3 pe-4 shadow-raised dark:border-white/10" style={{ '--d': '-1s' } as React.CSSProperties}>
         <span className="grid size-10 place-items-center rounded-full bg-saffron-50 text-saffron-700">
           <Star className="size-5 fill-current" />
         </span>
@@ -407,13 +444,61 @@ function HeroVisual() {
           <span className="block text-label text-ink-muted">{t('home.heroOrders')}</span>
         </span>
       </div>
-      <div className="absolute start-4 top-8 flex items-center gap-2 rounded-pill bg-surface-0 py-1.5 ps-1.5 pe-3 shadow-raised">
-        <span className="grid size-7 place-items-center rounded-full bg-success-50 text-success-600">
+      <div className="qz-glass absolute start-4 top-8 flex animate-float-soft items-center gap-2 rounded-pill border border-white/60 py-1.5 ps-1.5 pe-3 shadow-raised dark:border-white/10" style={{ '--d': '-3s' } as React.CSSProperties}>
+        <span className="grid size-7 animate-pulse-ring place-items-center rounded-full bg-success-50 text-success-600">
           <Bike className="size-4" />
         </span>
         <span className="text-label font-semibold whitespace-nowrap">{t('home.heroRider')}</span>
       </div>
     </div>
+  )
+}
+
+const HOW_STEPS = [
+  { icon: Store, title: 'home.how1Title', lead: 'home.how1Lead' },
+  { icon: ShoppingBag, title: 'home.how2Title', lead: 'home.how2Lead' },
+  { icon: Bike, title: 'home.how3Title', lead: 'home.how3Lead' },
+] as const
+
+/** Three numbered steps joined by a dashed route line (md+), cascading in on scroll. */
+function HowItWorks() {
+  const { t } = useTranslation()
+  return (
+    <Reveal
+      as="section"
+      aria-labelledby="h-how"
+      className="relative overflow-hidden rounded-xl border border-border bg-gradient-to-br from-brand-50 via-surface-0 to-saffron-50 px-5 py-8 md:px-8 md:py-10 dark:from-brand-600/10 dark:via-surface-0 dark:to-saffron-500/5"
+    >
+      <div className="pointer-events-none absolute -end-16 -top-16 size-56 animate-blob bg-brand-600/10 blur-2xl" aria-hidden />
+      <div className="relative text-center">
+        <h2 id="h-how" className="text-h1 font-extrabold tracking-[-0.01em]">
+          {t('home.howTitle')}
+        </h2>
+        <p className="mt-1 text-body text-ink-muted">{t('home.howLead')}</p>
+      </div>
+      <div className="relative mt-8">
+        <div className="absolute inset-x-[17%] top-[60px] hidden border-t-2 border-dashed border-brand-600/30 md:block" aria-hidden />
+        <ol className="qz-stagger relative grid gap-4 md:grid-cols-3 md:gap-6">
+          {HOW_STEPS.map(({ icon: I, title, lead }, i) => (
+            <li key={title}>
+              <div className="qz-lift group flex h-full flex-col items-center rounded-lg border border-transparent p-4 text-center hover:bg-surface-0">
+                <span className="relative grid size-[88px] place-items-center">
+                  <span className="absolute inset-0 rounded-full bg-surface-0 shadow-card ring-1 ring-border" aria-hidden />
+                  <span className="relative grid size-16 place-items-center rounded-full bg-brand-600 bg-gradient-brand text-white shadow-glow transition-transform duration-500 ease-spring group-hover:scale-110 group-hover:-rotate-12">
+                    <I className="size-7" aria-hidden />
+                  </span>
+                  <span className="absolute -end-0.5 -top-0.5 grid size-7 place-items-center rounded-full bg-saffron-500 bg-gradient-saffron text-label font-extrabold text-navy-900 shadow-glow-saffron ring-2 ring-surface-0 tabular">
+                    {i + 1}
+                  </span>
+                </span>
+                <h3 className="mt-4 text-h3 font-bold">{t(title)}</h3>
+                <p className="mt-1 max-w-xs text-body-sm text-ink-muted">{t(lead)}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </Reveal>
   )
 }
 
@@ -426,15 +511,16 @@ function HScroll({ id, title, lead, children }: { id: string; title: string; lea
     const rtl = i18n.dir() === 'rtl' ? -1 : 1
     el.scrollBy({ left: dir * rtl * el.clientWidth * 0.9, behavior: 'smooth' })
   }
-  const arrow = 'hidden size-9 place-items-center rounded-full border border-border bg-surface-0 text-ink shadow-card transition hover:border-brand-600 hover:text-brand-600 active:scale-90 md:grid'
+  const arrow =
+    'hidden size-10 place-items-center rounded-full border border-border bg-surface-0 text-ink shadow-card transition duration-200 hover:border-transparent hover:bg-brand-600 hover:text-white hover:shadow-glow active:scale-90 md:grid'
   return (
     <>
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h2 id={id} className="text-h2 font-bold">
+          <h2 id={id} className={HEADING}>
             {title}
           </h2>
-          {lead && <p className="text-body-sm text-ink-muted">{lead}</p>}
+          {lead && <p className="mt-0.5 text-body-sm text-ink-muted">{lead}</p>}
         </div>
         <div className="flex gap-2">
           <button type="button" className={arrow} onClick={() => go(-1)} aria-label={t('home.prev')}>
@@ -445,7 +531,8 @@ function HScroll({ id, title, lead, children }: { id: string; title: string; lea
           </button>
         </div>
       </div>
-      <div ref={ref} className="qz-stagger -mx-4 mt-4 flex snap-x gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden">
+      {/* Vertical padding gives lifted cards and their shadows room inside the scroll clip. */}
+      <div ref={ref} className="qz-stagger -mx-4 mt-1 -mb-4 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 pt-3 pb-6 [scrollbar-width:none] md:-mx-2 md:scroll-px-2 md:px-2 [&::-webkit-scrollbar]:hidden">
         {children}
       </div>
     </>
@@ -454,7 +541,7 @@ function HScroll({ id, title, lead, children }: { id: string; title: string; lea
 
 function CtaCard({ to, logo, title, lead, button, kind }: { to: string; logo: ReactNode; title: string; lead: string; button: string; kind: string }) {
   return (
-    <Link to={to} className="group relative flex min-h-52 overflow-hidden rounded-lg border border-border bg-surface-50 p-6 transition-shadow hover:shadow-raised md:p-7">
+    <Link to={to} onPointerMove={spotlight} className="qz-lift qz-spotlight group relative flex min-h-52 overflow-hidden rounded-lg border border-border bg-gradient-to-br from-surface-0 to-surface-50 p-6 md:p-7">
       <span className="absolute -end-10 -bottom-10 size-44 overflow-hidden rounded-full transition-transform duration-500 group-hover:scale-110" aria-hidden>
         <FoodImage src={kind === 'desi' ? '/images/food/cover-nihari.webp' : '/images/food/burger-deal.webp'} alt="" seed={`cta-${kind}`} kind={kind} className="size-full" />
       </span>
@@ -480,6 +567,7 @@ function PromoBanner({ to, image, title, lead, sponsor, onClick }: { to: string;
       onClick={onClick}
       className={clsx(
         'qz-shine group relative flex min-h-44 w-[86%] shrink-0 snap-start overflow-hidden rounded-xl p-5 sm:w-[60%] lg:w-[calc(50%-8px)]',
+        'shadow-card transition-[box-shadow,transform] duration-300 ease-out-soft hover:shadow-hover',
         sponsor ? 'bg-navy-900 text-white' : 'bg-brand-fill text-white',
       )}
     >
@@ -500,7 +588,7 @@ function PromoBanner({ to, image, title, lead, sponsor, onClick }: { to: string;
         )}
         <span className="text-h3 leading-tight font-extrabold sm:text-h2">{title}</span>
         <span className="mt-1 text-body-sm text-white/85">{lead}</span>
-        <span className="mt-auto inline-flex w-fit items-center gap-1 rounded-pill bg-saffron-500 px-3 py-1.5 text-label font-bold text-navy-900">
+        <span className="mt-auto inline-flex w-fit items-center gap-1 rounded-pill bg-saffron-500 bg-gradient-saffron px-3 py-1.5 text-label font-bold text-navy-900 shadow-glow-saffron transition-[gap] duration-300 group-hover:gap-2">
           {t('home.orderNow')}
           <ArrowRight className="size-3.5 rtl:rotate-180" aria-hidden />
         </span>
@@ -512,13 +600,16 @@ function PromoBanner({ to, image, title, lead, sponsor, onClick }: { to: string;
 function SectionHead({ id, title, to, more }: { id: string; title: string; to?: string; more?: string }) {
   return (
     <div className="flex items-end justify-between gap-4">
-      <h2 id={id} className="text-h2 font-bold">
+      <h2 id={id} className={HEADING}>
         {title}
       </h2>
       {to && (
-        <Link to={to} className="inline-flex items-center gap-1 text-body-sm font-semibold text-brand-600 hover:underline">
+        <Link
+          to={to}
+          className="group/more inline-flex shrink-0 items-center gap-1 rounded-pill bg-brand-50 px-3 py-1.5 text-body-sm font-semibold text-brand-600 transition-colors duration-200 hover:bg-brand-600 hover:text-white"
+        >
           {more}
-          <ChevronRight className="size-4 rtl:rotate-180" aria-hidden />
+          <ChevronRight className="size-4 transition-transform duration-200 group-hover/more:translate-x-0.5 rtl:rotate-180 rtl:group-hover/more:-translate-x-0.5" aria-hidden />
         </Link>
       )}
     </div>

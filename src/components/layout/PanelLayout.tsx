@@ -46,7 +46,7 @@ export function PanelLayout({ variant, titleKey, nav, headerExtra, sidebarFooter
   const current = nav.find((n) => matchPath({ path: n.to, end: !!n.end }, location.pathname))
 
   const sidebar = (
-    <div className="flex h-full flex-col bg-navy-900 text-white">
+    <div className="flex h-full flex-col bg-navy-900 bg-[radial-gradient(120%_60%_at_0%_0%,rgb(40_102_255/0.28),transparent_60%),radial-gradient(80%_40%_at_100%_100%,rgb(255_159_28/0.1),transparent_70%)] text-white">
       <div className="flex h-16 shrink-0 items-center justify-between px-5">
         <Link to={nav[0]!.to} aria-label={t(titleKey)}>
           <Logo variant={variant === 'admin' ? 'customer' : 'partner'} size={30} inverse />
@@ -64,18 +64,23 @@ export function PanelLayout({ variant, titleKey, nav, headerExtra, sidebarFooter
               end={item.end}
               className={({ isActive }) =>
                 clsx(
-                  'group relative mt-0.5 flex items-center gap-3 rounded-md px-3 py-2.5 text-body-sm font-semibold transition-colors',
-                  isActive ? 'bg-white/10 text-white' : 'text-white/65 hover:bg-white/5 hover:text-white',
+                  'group relative mt-0.5 flex items-center gap-3 rounded-md px-3 py-2.5 text-body-sm font-semibold transition-[background-color,color,padding] duration-200',
+                  isActive
+                    ? 'bg-gradient-to-r from-white/15 to-white/[0.03] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.08)] rtl:bg-gradient-to-l'
+                    : 'text-white/65 hover:bg-white/5 hover:ps-4 hover:text-white',
                 )
               }
             >
               {({ isActive }) => (
                 <>
-                  {isActive && <span className="absolute inset-y-2 start-0 w-1 rounded-pill bg-saffron-500" aria-hidden />}
-                  <item.icon className={clsx('size-[18px] shrink-0', isActive ? 'text-saffron-500' : 'text-white/50 group-hover:text-white/80')} aria-hidden />
+                  {isActive && <span className="absolute inset-y-2 start-0 w-1 animate-[qz-grow-y_0.3s_var(--qz-ease-out)_both] rounded-pill bg-saffron-500 shadow-[0_0_12px_rgb(255_159_28/0.8)]" aria-hidden />}
+                  <item.icon
+                    className={clsx('size-[18px] shrink-0 transition-[color,transform] duration-300 ease-spring group-hover:scale-110', isActive ? 'text-saffron-500' : 'text-white/50 group-hover:text-white/80')}
+                    aria-hidden
+                  />
                   <span className="me-auto truncate">{t(item.labelKey)}</span>
                   {!!item.badge && (
-                    <span className="grid h-5 min-w-5 place-items-center rounded-pill bg-saffron-500 px-1.5 text-[11px] font-bold text-navy-900 tabular">{item.badge}</span>
+                    <span className="grid h-5 min-w-5 animate-pulse-ring place-items-center rounded-pill bg-saffron-500 px-1.5 text-[11px] font-bold text-navy-900 tabular">{item.badge}</span>
                   )}
                 </>
               )}
@@ -93,8 +98,8 @@ export function PanelLayout({ variant, titleKey, nav, headerExtra, sidebarFooter
 
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label={t(titleKey)}>
-          <button type="button" className="absolute inset-0 bg-navy-900/60 backdrop-blur-[2px]" aria-label={t('nav.close')} onClick={() => setOpen(false)} />
-          <div className="absolute inset-y-0 start-0 w-[min(288px,86vw)] shadow-raised">
+          <button type="button" className="absolute inset-0 animate-[qz-fade_0.25s_ease-out_both] bg-navy-900/60 backdrop-blur-sm" aria-label={t('nav.close')} onClick={() => setOpen(false)} />
+          <div className="absolute inset-y-0 start-0 w-[min(288px,86vw)] animate-drawer-start shadow-raised">
             {sidebar}
             <button
               type="button"
@@ -133,7 +138,7 @@ export function PanelLayout({ variant, titleKey, nav, headerExtra, sidebarFooter
           </div>
         </header>
         <main className="flex-1 px-4 py-5 md:px-6 md:py-7">
-          <div className="mx-auto w-full max-w-[1320px]">
+          <div key={location.pathname} className="mx-auto w-full max-w-[1320px] animate-page">
             <Outlet />
           </div>
         </main>
@@ -173,7 +178,7 @@ function PanelUserMenu() {
         <Avatar src={user.avatar_url} name={user.name} size={36} />
       </button>
       {open && (
-        <div role="menu" className="absolute end-0 top-12 w-64 rounded-md border border-border bg-surface-0 p-1.5 shadow-raised">
+        <div role="menu" className="absolute end-0 top-12 w-64 animate-menu rounded-lg border border-border bg-surface-0 p-1.5 shadow-raised">
           <div className="border-b border-border px-3 py-2.5">
             <p className="truncate font-semibold">{user.name}</p>
             <p className="truncate text-label text-ink-muted">{user.email}</p>

@@ -2,6 +2,7 @@ import { lazy, Suspense, type ReactNode } from 'react'
 import { createBrowserRouter } from 'react-router-dom'
 import { StorefrontLayout } from '@/components/layout/StorefrontLayout'
 import { RequireAuth } from '@/features/auth/RequireAuth'
+import { PageLoader } from '@/components/ui/PageLoader'
 import { CONSOLE_PATH } from '@/features/auth/session'
 import { PartnerLayout } from '@/features/restaurant/PartnerLayout'
 import { AdminLayout } from '@/features/admin/AdminLayout'
@@ -48,7 +49,7 @@ const RiderLandingPage = lazy(() => import('@/features/join/JoinPages').then((m)
 const NotFoundPage = lazy(() => import('@/features/NotFoundPage'))
 
 const page = (node: ReactNode) => (
-  <Suspense fallback={<div className="container-page py-10 text-ink-muted">…</div>}>{node}</Suspense>
+  <Suspense fallback={<PageLoader />}>{node}</Suspense>
 )
 
 export const router = createBrowserRouter([

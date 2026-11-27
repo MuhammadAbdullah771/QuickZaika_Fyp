@@ -86,7 +86,11 @@ export default function RestaurantPage() {
 
   return (
     <>
-      <div className="border-b border-border">
+      <div className="relative isolate overflow-hidden border-b border-border">
+        {r.cover_url && (
+          <img src={r.cover_url} alt="" aria-hidden className="absolute inset-0 -z-10 size-full scale-125 object-cover opacity-30 blur-3xl dark:opacity-20" />
+        )}
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-surface-0/40 via-surface-0/80 to-surface-0" aria-hidden />
         <div className="container-page py-5 md:py-7">
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-label text-ink-muted">
             <Link to="/" className="hover:text-ink">
@@ -101,8 +105,10 @@ export default function RestaurantPage() {
           </nav>
 
           <div className="mt-4 flex gap-4 md:gap-6">
-            <CoverImage src={r.cover_url} alt="" seed={r.slug} kind={r.cuisines[0]?.slug} className="size-20 shrink-0 rounded-md shadow-card sm:size-28 md:size-32" />
-            <div className="min-w-0 flex-1">
+            <span className="shrink-0 animate-pop">
+              <CoverImage src={r.cover_url} alt="" seed={r.slug} kind={r.cuisines[0]?.slug} className="size-20 rounded-lg shadow-raised ring-4 ring-surface-0 sm:size-28 md:size-32" />
+            </span>
+            <div className="min-w-0 flex-1 animate-rise" style={{ '--d': '80ms' } as React.CSSProperties}>
               <p className="truncate text-body-sm text-ink-muted">
                 {shop ? t(`shops.type.${r.business_type}`) : `${r.cuisines.map((c) => name(c)).join(' · ')} · ${r.price_level}`} · {r.area}
               </p>
@@ -113,9 +119,9 @@ export default function RestaurantPage() {
                   onClick={() => toggleFavorite(r.id)}
                   aria-pressed={fav}
                   aria-label={fav ? t('rest.unfavorite') : t('rest.favorite')}
-                  className="grid size-10 shrink-0 place-items-center rounded-full border border-border hover:bg-surface-100"
+                  className="qz-glass grid size-10 shrink-0 place-items-center rounded-full border border-border shadow-card transition-transform duration-200 ease-spring hover:scale-110 active:scale-90"
                 >
-                  <Heart className={clsx('size-5', fav && 'fill-danger-600 text-danger-600')} />
+                  <Heart key={String(fav)} className={clsx('size-5', fav && 'animate-heart fill-danger-600 text-danger-600')} />
                 </button>
               </div>
               <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-body-sm">
@@ -131,7 +137,7 @@ export default function RestaurantPage() {
               </div>
               <ul className="mt-3 flex flex-wrap gap-2 text-body-sm">
                 <Chip>
-                  <span className={clsx('size-2 rounded-full', r.is_open ? 'bg-success-600' : 'bg-danger-600')} aria-hidden />
+                  <span className={clsx('size-2 rounded-full', r.is_open ? 'animate-pulse bg-success-600' : 'bg-danger-600')} aria-hidden />
                   {r.is_open ? t('rest.openNow') : t('rest.closed')}
                 </Chip>
                 <Chip>
@@ -232,17 +238,17 @@ export default function RestaurantPage() {
                 <h2 id="h-popular" className="text-h2 font-bold">
                   {t('rest.popular')}
                 </h2>
-                <div className="-mx-4 mt-4 flex gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-4 md:px-0">
+                <div className="-mx-4 mt-2 flex gap-4 overflow-x-auto px-4 pt-2 pb-4 md:mx-0 md:grid md:grid-cols-4 md:px-0">
                   {popular.map((i) => (
-                    <button key={i.id} type="button" onClick={() => setItem(i)} className="group w-40 shrink-0 text-start md:w-auto">
+                    <button key={i.id} type="button" onClick={() => setItem(i)} className="qz-lift group w-40 shrink-0 rounded-lg border border-border bg-surface-0 p-2 text-start shadow-card md:w-auto">
                       <div className="relative overflow-hidden rounded-md">
-                        <FoodImage src={i.image_url} alt="" seed={`${i.id}${i.name}`} kind={r.cuisines[0]?.slug} className="aspect-square w-full transition-transform group-hover:scale-105" />
-                        <span className="absolute bottom-2 end-2 grid size-8 place-items-center rounded-full bg-surface-0 text-brand-600 shadow-card">
-                          <Plus className="size-4" aria-hidden />
+                        <FoodImage src={i.image_url} alt="" seed={`${i.id}${i.name}`} kind={r.cuisines[0]?.slug} className="aspect-square w-full transition-transform duration-500 ease-out-soft group-hover:scale-110" />
+                        <span className="absolute bottom-2 end-2 grid size-8 place-items-center rounded-full bg-surface-0 text-brand-600 shadow-card transition-[background-color,color,transform] duration-300 ease-spring group-hover:scale-110 group-hover:bg-brand-600 group-hover:text-white">
+                          <Plus className="size-4 transition-transform duration-300 group-hover:rotate-90" aria-hidden />
                         </span>
                       </div>
-                      <p className="mt-2 line-clamp-1 font-semibold">{name(i)}</p>
-                      <p className="text-body-sm text-ink-muted tabular">{formatPKR(unitPrice(i))}</p>
+                      <p className="mt-2 line-clamp-1 px-1 font-semibold transition-colors group-hover:text-brand-600">{name(i)}</p>
+                      <p className="px-1 pb-1 text-body-sm text-ink-muted tabular">{formatPKR(unitPrice(i))}</p>
                     </button>
                   ))}
                 </div>
@@ -287,7 +293,7 @@ export default function RestaurantPage() {
               <ul className="mt-4 grid gap-3 md:grid-cols-2">
                 {r.reviews.map((rv) => (
                   <li key={rv.id}>
-                    <Card className="h-full p-4">
+                    <Card interactive className="h-full p-4">
                       <div className="flex items-center justify-between">
                         <span className="font-semibold">{rv.customer_name}</span>
                         <Rating value={rv.rating} />
@@ -319,13 +325,13 @@ export default function RestaurantPage() {
 
       {/* Mobile cart bar */}
       {count > 0 && myCart && (
-        <div className="fixed inset-x-0 bottom-0 z-40 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] lg:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-40 animate-sheet p-4 pb-[max(1rem,env(safe-area-inset-bottom))] lg:hidden">
           <button
             type="button"
             onClick={openCart}
-            className="flex h-14 w-full items-center gap-3 rounded-pill bg-brand-600 px-5 text-ink-inverse shadow-raised"
+            className="qz-shine relative flex h-14 w-full items-center gap-3 overflow-hidden rounded-pill bg-brand-600 bg-gradient-brand px-5 text-white shadow-glow transition-transform active:scale-[0.98]"
           >
-            <span className="grid size-8 place-items-center rounded-full bg-white/20 text-body-sm font-bold tabular">{count}</span>
+            <span key={count} className="grid size-8 animate-bump place-items-center rounded-full bg-white/20 text-body-sm font-bold tabular">{count}</span>
             <span className="flex-1 text-start">
               <span className="block leading-tight font-semibold">{t('cart.view')}</span>
               <span className="block text-label opacity-80">{pickup ? t('checkout.pickup') : t('cart.inclDelivery')}</span>
@@ -379,18 +385,20 @@ function Offer({ icon, title, lead, code, onClick }: { icon: React.ReactNode; ti
   }
   const body = (
     <>
-      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-danger-50 text-danger-600">{icon}</span>
+      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-danger-600 to-saffron-500 text-white shadow-[0_6px_16px_-6px_rgb(220_38_38/0.6)] transition-transform duration-300 ease-spring group-hover:-rotate-12 group-hover:scale-110">
+        {icon}
+      </span>
       <span className="min-w-0 flex-1 text-start">
         <span className="block truncate text-body-sm font-bold">{title}</span>
         <span className="block truncate text-label text-ink-muted">{lead}</span>
       </span>
     </>
   )
-  const cls = 'flex w-[19rem] shrink-0 items-center gap-3 rounded-md border border-dashed border-border-strong bg-surface-0 p-3'
+  const cls = 'group flex w-[19rem] shrink-0 items-center gap-3 rounded-md border border-dashed border-border-strong bg-surface-0 p-3 shadow-card'
   return (
     <li>
       {onClick ? (
-        <button type="button" onClick={onClick} className={clsx(cls, 'transition-colors hover:border-brand-600')}>
+        <button type="button" onClick={onClick} className={clsx(cls, 'transition-[border-color,background-color] duration-200 hover:border-brand-600 hover:bg-brand-50')}>
           {body}
         </button>
       ) : (
@@ -403,7 +411,7 @@ function Offer({ icon, title, lead, code, onClick }: { icon: React.ReactNode; ti
               aria-label={t('rest.copyCode', { code })}
               className="grid size-9 shrink-0 place-items-center rounded-full text-brand-600 hover:bg-brand-50"
             >
-              {copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
+              {copied ? <Check className="size-4 animate-pop text-success-600" aria-hidden /> : <Copy className="size-4" aria-hidden />}
             </button>
           )}
           <span className="sr-only" role="status">
@@ -416,7 +424,7 @@ function Offer({ icon, title, lead, code, onClick }: { icon: React.ReactNode; ti
 }
 
 function Chip({ children }: { children: React.ReactNode }) {
-  return <li className="inline-flex items-center gap-1.5 rounded-pill border border-border px-3 py-1 font-medium tabular">{children}</li>
+  return <li className="qz-glass inline-flex items-center gap-1.5 rounded-pill border border-border px-3 py-1 font-medium shadow-card tabular">{children}</li>
 }
 
 function MenuRow({ item, onOpen, inCart, kind }: { item: MenuItem; onOpen: () => void; inCart: number; kind?: string }) {
@@ -429,8 +437,8 @@ function MenuRow({ item, onOpen, inCart, kind }: { item: MenuItem; onOpen: () =>
       onClick={onOpen}
       disabled={!item.is_available}
       className={clsx(
-        'flex h-full w-full gap-4 rounded-md border bg-surface-0 p-4 text-start transition-shadow',
-        inCart ? 'border-brand-600' : 'border-border hover:shadow-raised',
+        'group flex h-full w-full gap-4 rounded-lg border bg-surface-0 p-4 text-start shadow-card transition-[box-shadow,border-color,transform] duration-300 ease-out-soft',
+        inCart ? 'border-brand-600 shadow-glow' : 'border-border enabled:hover:-translate-y-0.5 enabled:hover:border-brand-600/40 enabled:hover:shadow-hover',
         !item.is_available && 'cursor-not-allowed opacity-60',
       )}
     >
@@ -440,7 +448,7 @@ function MenuRow({ item, onOpen, inCart, kind }: { item: MenuItem; onOpen: () =>
           {item.is_daily_deal && <Tag tone="saffron">{t('item.deal')}</Tag>}
           {!item.is_available && <Tag tone="danger">{t('item.soldOut')}</Tag>}
         </div>
-        <h3 className="mt-1 font-bold">{name(item)}</h3>
+        <h3 className="mt-1 font-bold transition-colors group-hover:text-brand-600">{name(item)}</h3>
         <p className="mt-0.5 line-clamp-2 text-body-sm text-ink-muted">{item.description}</p>
         <p className="mt-2 flex items-baseline gap-2 tabular">
           <span className="font-bold">{formatPKR(price)}</span>
@@ -453,9 +461,16 @@ function MenuRow({ item, onOpen, inCart, kind }: { item: MenuItem; onOpen: () =>
         </p>
       </div>
       <div className="relative shrink-0">
-        <FoodImage src={item.image_url} alt="" seed={`${item.id}${item.name}`} kind={kind} className="size-24 rounded-md sm:size-28" />
+        <span className="block overflow-hidden rounded-md">
+          <FoodImage src={item.image_url} alt="" seed={`${item.id}${item.name}`} kind={kind} className="size-24 transition-transform duration-500 ease-out-soft group-hover:scale-110 sm:size-28" />
+        </span>
         {item.is_available && (
-          <span className="absolute end-2 bottom-2 grid size-9 place-items-center rounded-full bg-surface-0 text-brand-600 shadow-raised">
+          <span
+            className={clsx(
+              'absolute end-2 bottom-2 grid size-9 place-items-center rounded-full shadow-raised transition-[background-color,color,transform] duration-300 ease-spring group-hover:scale-110',
+              inCart ? 'bg-brand-600 bg-gradient-brand text-white' : 'bg-surface-0 text-brand-600 group-hover:bg-brand-600 group-hover:text-white',
+            )}
+          >
             {inCart ? <ShoppingBag className="size-4" aria-hidden /> : <Plus className="size-5" aria-hidden />}
           </span>
         )}

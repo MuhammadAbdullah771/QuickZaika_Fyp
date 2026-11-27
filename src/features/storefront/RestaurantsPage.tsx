@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/Button'
 import { Modal } from '@/components/ui/Modal'
 import { useLocalName } from '@/lib/format'
 import { fetchCuisines, fetchRestaurants, type SortKey } from '@/mocks/api'
+import { Reveal } from '@/components/ui/Reveal'
 import { RestaurantCard, RestaurantCardSkeleton } from './RestaurantCard'
 import { cuisineIcon } from './cuisineIcons'
 
@@ -100,7 +101,7 @@ export default function RestaurantsPage() {
       <div className="lg:grid lg:grid-cols-[264px_1fr] lg:gap-8">
         {/* Desktop filters */}
         <aside className="hidden lg:block" aria-label={t('list.filters')}>
-          <div className="sticky top-[138px] max-h-[calc(100dvh-154px)] overflow-y-auto rounded-lg border border-border bg-surface-0 p-5 [scrollbar-width:thin]">
+          <div className="sticky top-[138px] max-h-[calc(100dvh-154px)] animate-rise overflow-y-auto rounded-lg border border-border bg-surface-0 p-5 shadow-card [scrollbar-width:thin]">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-h3 font-bold">{t('list.filters')}</h2>
               {activeCount > 0 && (
@@ -114,16 +115,18 @@ export default function RestaurantsPage() {
         </aside>
 
         <div className="min-w-0">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div>
-              <h1 className="text-h1 font-extrabold">{t('list.title')}</h1>
-              <p className="mt-1 text-body-sm text-ink-muted" role="status">
+          <div className="relative flex animate-rise flex-col gap-4 overflow-hidden rounded-xl border border-border bg-gradient-to-br from-brand-50 via-surface-0 to-saffron-50 p-5 md:flex-row md:items-end md:justify-between md:p-6 dark:from-brand-600/15 dark:via-surface-0 dark:to-saffron-500/5">
+            <div className="pointer-events-none absolute -end-12 -top-16 size-48 animate-blob bg-brand-600/10 blur-2xl" aria-hidden />
+            <div className="relative">
+              <h1 className="text-h1 font-extrabold tracking-[-0.01em]">{t('list.title')}</h1>
+              <p className="mt-1 inline-flex items-center gap-2 text-body-sm text-ink-muted" role="status">
+                <span className={clsx('size-2 rounded-full', list.isFetching ? 'animate-pulse bg-saffron-500' : 'bg-success-600')} aria-hidden />
                 {list.data ? t('list.count', { count: list.data.length }) : t('system.loading')}
               </p>
             </div>
-            <div className="flex gap-2 md:w-96">
-              <div className="relative flex-1">
-                <Search className="pointer-events-none absolute start-4 top-1/2 size-5 -translate-y-1/2 text-ink-muted" aria-hidden />
+            <div className="relative flex gap-2 md:w-96">
+              <div className="group/search relative flex-1">
+                <Search className="pointer-events-none absolute start-4 top-1/2 size-5 -translate-y-1/2 text-ink-muted transition-[color,transform] duration-300 group-focus-within/search:scale-110 group-focus-within/search:text-brand-600" aria-hidden />
                 <label htmlFor="list-q" className="sr-only">
                   {t('home.searchPlaceholder')}
                 </label>
@@ -133,18 +136,18 @@ export default function RestaurantsPage() {
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
                   placeholder={t('home.searchPlaceholder')}
-                  className="h-12 w-full rounded-pill border border-border-strong bg-surface-0 ps-12 pe-4 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20"
+                  className="h-12 w-full rounded-pill border border-border-strong bg-surface-0 ps-12 pe-4 shadow-card outline-none transition-[border-color,box-shadow] duration-200 hover:border-brand-600/60 focus:border-brand-600 focus:shadow-[0_0_0_4px_color-mix(in_srgb,var(--qz-brand-600)_16%,transparent)]"
                 />
               </div>
               <button
                 type="button"
                 onClick={() => setSheet(true)}
-                className="relative inline-flex h-12 shrink-0 items-center gap-2 rounded-pill border border-border-strong bg-surface-0 px-4 font-semibold lg:hidden"
+                className="relative inline-flex h-12 shrink-0 items-center gap-2 rounded-pill border border-border-strong bg-surface-0 px-4 font-semibold shadow-card transition-[border-color,color,transform] duration-200 hover:border-brand-600 hover:text-brand-600 active:scale-95 lg:hidden"
               >
                 <SlidersHorizontal className="size-5" aria-hidden />
                 <span className="sr-only sm:not-sr-only">{t('list.filters')}</span>
                 {activeCount > 0 && (
-                  <span className="grid size-5 place-items-center rounded-full bg-brand-600 text-label font-bold text-white tabular">{activeCount}</span>
+                  <span key={activeCount} className="grid size-5 animate-bump place-items-center rounded-full bg-brand-600 bg-gradient-brand text-label font-bold text-white tabular">{activeCount}</span>
                 )}
               </button>
             </div>
@@ -175,10 +178,16 @@ export default function RestaurantsPage() {
             </div>
           )}
 
-          <div className="mt-6 grid gap-x-5 gap-y-8 sm:grid-cols-2 xl:grid-cols-3" aria-busy={list.isFetching}>
-            {list.isLoading && Array.from({ length: 6 }, (_, i) => <RestaurantCardSkeleton key={i} />)}
-            {list.data?.map((r) => <RestaurantCard key={r.id} r={r} />)}
-          </div>
+          {/* Keyed on the result ids so each new result set cascades in (and an unchanged one doesn't replay). */}
+          <Reveal key={list.data ? list.data.map((r) => r.id).join(',') : 'loading'}>
+            <div
+              className={clsx('qz-stagger mt-6 grid gap-x-5 gap-y-6 transition-opacity duration-300 sm:grid-cols-2 xl:grid-cols-3', list.isFetching && !list.isLoading && 'opacity-60')}
+              aria-busy={list.isFetching}
+            >
+              {list.isLoading && Array.from({ length: 6 }, (_, i) => <RestaurantCardSkeleton key={i} />)}
+              {list.data?.map((r) => <RestaurantCard key={r.id} r={r} />)}
+            </div>
+          </Reveal>
 
           {list.data?.length === 0 && (
             <EmptyState
@@ -221,9 +230,9 @@ export default function RestaurantsPage() {
 function Applied({ label, onRemove }: { label: string; onRemove: () => void }) {
   const { t } = useTranslation()
   return (
-    <span className="inline-flex h-8 items-center gap-1 rounded-pill bg-brand-50 ps-3 pe-1 text-body-sm font-semibold text-brand-700 dark:text-brand-100">
+    <span className="inline-flex h-8 animate-pop items-center gap-1 rounded-pill border border-brand-600/20 bg-brand-50 ps-3 pe-1 text-body-sm font-semibold text-brand-700 dark:text-brand-100">
       {label}
-      <button type="button" onClick={onRemove} aria-label={t('list.remove', { label })} className="grid size-6 place-items-center rounded-full hover:bg-brand-100 dark:hover:bg-brand-600/30">
+      <button type="button" onClick={onRemove} aria-label={t('list.remove', { label })} className="grid size-6 place-items-center rounded-full transition-[background-color,transform] duration-200 hover:rotate-90 hover:bg-brand-100 dark:hover:bg-brand-600/30">
         <X className="size-3.5" aria-hidden />
       </button>
     </span>
@@ -300,16 +309,16 @@ function FilterPanel(p: {
 
 function CheckRow({ checked, onChange, children }: { checked: boolean; onChange: () => void; children: React.ReactNode }) {
   return (
-    <label className="flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 hover:bg-surface-100">
+    <label className="flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 transition-colors hover:bg-surface-100">
       <input type="checkbox" checked={checked} onChange={onChange} className="peer sr-only" />
       <span
         className={clsx(
-          'grid size-[18px] shrink-0 place-items-center rounded-[5px] border-2 transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand-600/40',
-          checked ? 'border-brand-600 bg-brand-600 text-white' : 'border-border-strong',
+          'grid size-[18px] shrink-0 place-items-center rounded-[5px] border-2 transition-[background-color,border-color,box-shadow] duration-200 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-600/40',
+          checked ? 'border-transparent bg-brand-600 bg-gradient-brand text-white shadow-glow' : 'border-border-strong',
         )}
         aria-hidden
       >
-        {checked && <Check className="size-3" strokeWidth={3.5} />}
+        {checked && <Check className="size-3 animate-pop" strokeWidth={3.5} />}
       </span>
       <span className={clsx('inline-flex items-center gap-2 text-body-sm', checked && 'font-semibold')}>{children}</span>
     </label>

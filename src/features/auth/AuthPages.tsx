@@ -35,20 +35,27 @@ function AuthShell({ title, lead, children, footer }: { title: string; lead?: st
   const { t } = useTranslation()
   return (
     <div className="container-page grid min-h-[calc(100dvh-72px)] items-center py-8 lg:py-12">
-      <div className="mx-auto grid w-full max-w-md overflow-hidden rounded-xl border border-border bg-surface-0 shadow-raised lg:max-w-5xl lg:grid-cols-2">
+      <div className="mx-auto grid w-full max-w-md animate-sheet overflow-hidden rounded-xl border border-border bg-surface-0 shadow-[0_40px_80px_-30px_rgb(11_27_77/0.35)] lg:max-w-5xl lg:grid-cols-2">
         <aside className="relative hidden min-h-[620px] overflow-hidden lg:block" aria-hidden>
-          <img src="/images/food/cover-biryani.webp" alt="" className="absolute inset-0 size-full object-cover" />
+          <img src="/images/food/cover-biryani.webp" alt="" className="absolute inset-0 size-full scale-110 object-cover motion-safe:animate-[qz-drift_24s_ease-in-out_infinite]" />
           <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/45 to-navy-900/5" />
-          <div className="absolute start-8 top-8 rounded-md bg-white/95 px-3 py-2 shadow-card">
+          <div className="absolute inset-0 bg-gradient-to-br from-brand-600/30 to-transparent mix-blend-multiply" />
+          <div className="qz-glass absolute start-8 top-8 animate-pop rounded-lg border border-white/50 px-3 py-2 shadow-raised" style={{ '--d': '200ms' } as React.CSSProperties}>
             <Logo size={40} />
           </div>
           <div className="absolute inset-x-8 bottom-8 text-white">
-            <p className="font-display text-[34px] leading-[40px] font-extrabold tracking-[-0.02em]">{t('home.title')}</p>
-            <ul className="mt-4 space-y-2 text-body-sm text-white/85">
-              {(['perkCod', 'perkFast', 'perkLocal'] as const).map((k) => (
-                <li key={k} className="flex items-center gap-2">
-                  <span className="grid size-5 place-items-center rounded-full bg-white/15">
-                    <Check className="size-3.5" />
+            <p className="animate-rise font-display text-[34px] leading-[40px] font-extrabold tracking-[-0.02em]" style={{ '--d': '250ms' } as React.CSSProperties}>
+              {t('home.title')}
+            </p>
+            <ul className="mt-4 space-y-2 text-body-sm text-white/90">
+              {(['perkCod', 'perkFast', 'perkLocal'] as const).map((k, i) => (
+                <li
+                  key={k}
+                  className="flex w-fit animate-rise items-center gap-2 rounded-pill border border-white/15 bg-white/10 py-1 ps-1 pe-3 backdrop-blur-md"
+                  style={{ '--d': `${380 + i * 100}ms` } as React.CSSProperties}
+                >
+                  <span className="grid size-6 place-items-center rounded-full bg-saffron-500 text-navy-900">
+                    <Check className="size-3.5" strokeWidth={3} />
                   </span>
                   {t(`home.${k}`)}
                 </li>
@@ -57,8 +64,9 @@ function AuthShell({ title, lead, children, footer }: { title: string; lead?: st
           </div>
         </aside>
 
-        <div className="flex flex-col justify-center p-6 sm:p-10">
-          <h1 className="text-h1 font-extrabold">{title}</h1>
+        <div className="flex animate-rise flex-col justify-center p-6 sm:p-10" style={{ '--d': '120ms' } as React.CSSProperties}>
+          <span className="mb-4 block h-1 w-12 rounded-pill bg-gradient-to-r from-brand-600 to-saffron-500 rtl:bg-gradient-to-l" aria-hidden />
+          <h1 className="text-h1 font-extrabold tracking-[-0.01em]">{title}</h1>
           {lead && <p className="mt-1 text-body text-ink-muted">{lead}</p>}
           <div className="mt-6">{children}</div>
           {footer && <div className="mt-6 border-t border-border pt-5 text-center text-body-sm text-ink-muted">{footer}</div>}
@@ -86,7 +94,7 @@ function PortalShell({ portal, title, lead, children, footer, wide }: { portal: 
               {t('auth.console.badge')}
             </span>
           </div>
-          <div className="rounded-lg bg-surface-0 p-6 shadow-raised sm:p-8">
+          <div className="animate-sheet rounded-lg bg-surface-0 p-6 shadow-raised sm:p-8">
             <h1 className="text-h2 font-extrabold">{title}</h1>
             {lead && <p className="mt-1 text-body-sm text-ink-muted">{lead}</p>}
             <div className="mt-6">{children}</div>
@@ -114,7 +122,7 @@ function PortalShell({ portal, title, lead, children, footer, wide }: { portal: 
       <aside className="relative hidden overflow-hidden bg-navy-900 text-white lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col" aria-hidden>
         {partner ? (
           <>
-            <img src="/images/food/cover-bbq.webp" alt="" className="absolute inset-0 size-full object-cover opacity-55" />
+            <img src="/images/food/cover-bbq.webp" alt="" className="absolute inset-0 size-full scale-110 object-cover opacity-55 motion-safe:animate-[qz-drift_24s_ease-in-out_infinite]" />
             <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/70 to-navy-900/20" />
           </>
         ) : (
@@ -124,13 +132,15 @@ function PortalShell({ portal, title, lead, children, footer, wide }: { portal: 
           <Logo variant={partner ? 'partner' : 'customer'} inverse size={44} />
           <div className="mt-auto">
             <p className="text-label font-semibold tracking-[0.08em] text-saffron-500 uppercase">{t(partner ? 'auth.partner.eyebrow' : 'auth.admin.eyebrow')}</p>
-            <p className="mt-3 max-w-md font-display text-[36px] leading-[44px] font-extrabold tracking-[-0.02em]">{t(partner ? 'auth.partner.asideTitle' : 'auth.admin.asideTitle')}</p>
+            <p className="mt-3 max-w-md animate-rise font-display text-[36px] leading-[44px] font-extrabold tracking-[-0.02em]" style={{ '--d': '120ms' } as React.CSSProperties}>
+              {t(partner ? 'auth.partner.asideTitle' : 'auth.admin.asideTitle')}
+            </p>
             <ul className="mt-6 space-y-3">
-              {perks.map(([Icon, key]) => {
+              {perks.map(([Icon, key], i) => {
                 const I = Icon as typeof Check
                 return (
-                  <li key={key as string} className="flex items-center gap-3 text-body text-white/85">
-                    <span className="grid size-9 place-items-center rounded-md bg-white/10 ring-1 ring-white/15">
+                  <li key={key as string} className="flex animate-rise items-center gap-3 text-body text-white/85" style={{ '--d': `${260 + i * 100}ms` } as React.CSSProperties}>
+                    <span className="grid size-9 place-items-center rounded-md bg-gradient-to-br from-white/20 to-white/5 text-saffron-500 ring-1 ring-white/15 backdrop-blur">
                       <I className="size-[18px]" />
                     </span>
                     {t(key as string)}
@@ -156,8 +166,9 @@ function PortalShell({ portal, title, lead, children, footer, wide }: { portal: 
             <ThemeToggle />
           </div>
         </header>
-        <div className={clsx('mx-auto flex w-full flex-1 flex-col justify-center px-4 pb-12 sm:px-8', wide ? 'max-w-2xl' : 'max-w-[420px]')}>
-          <h1 className="text-h1 font-extrabold">{title}</h1>
+        <div className={clsx('mx-auto flex w-full flex-1 animate-rise flex-col justify-center px-4 pb-12 sm:px-8', wide ? 'max-w-2xl' : 'max-w-[420px]')}>
+          <span className="mb-4 block h-1 w-12 rounded-pill bg-gradient-to-r from-brand-600 to-saffron-500 rtl:bg-gradient-to-l" aria-hidden />
+          <h1 className="text-h1 font-extrabold tracking-[-0.01em]">{title}</h1>
           {lead && <p className="mt-1 text-body text-ink-muted">{lead}</p>}
           <div className="mt-7">{children}</div>
           {footer && <div className="mt-7 border-t border-border pt-5 text-center text-body-sm text-ink-muted">{footer}</div>}

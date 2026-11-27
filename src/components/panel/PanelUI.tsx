@@ -19,11 +19,20 @@ export function PageHeader({ title, lead, actions, className }: { title: string;
 /* ---------------------------------------------------------------- StatCard */
 
 const ICON_TONES = {
-  brand: 'bg-brand-50 text-brand-600',
-  saffron: 'bg-saffron-50 text-saffron-700',
-  success: 'bg-success-50 text-success-600',
-  danger: 'bg-danger-50 text-danger-600',
-  navy: 'bg-navy-900 text-white',
+  brand: 'bg-brand-600 bg-gradient-brand text-white shadow-glow',
+  saffron: 'bg-saffron-500 bg-gradient-saffron text-navy-900 shadow-glow-saffron',
+  success: 'bg-success-50 text-success-600 ring-1 ring-success-600/20',
+  danger: 'bg-danger-50 text-danger-600 ring-1 ring-danger-600/20',
+  navy: 'bg-navy-900 text-white shadow-raised',
+}
+
+// Soft corner wash behind each stat card, matching its icon tone.
+const WASH_TONES = {
+  brand: 'bg-brand-600/10',
+  saffron: 'bg-saffron-500/15',
+  success: 'bg-success-600/10',
+  danger: 'bg-danger-600/10',
+  navy: 'bg-navy-900/10 dark:bg-white/5',
 }
 
 export function StatCard({
@@ -47,16 +56,17 @@ export function StatCard({
 }) {
   const good = delta === undefined ? null : invertDelta ? delta <= 0 : delta >= 0
   return (
-    <div className="rounded-lg border border-border bg-surface-0 p-5 shadow-card">
-      <div className="flex items-start justify-between gap-3">
+    <div className="qz-lift group relative overflow-hidden rounded-lg border border-border bg-surface-0 p-5 shadow-card">
+      <span className={clsx('pointer-events-none absolute -end-10 -top-10 size-32 rounded-full blur-2xl transition-transform duration-500 group-hover:scale-125', WASH_TONES[tone])} aria-hidden />
+      <div className="relative flex items-start justify-between gap-3">
         <p className="text-body-sm font-semibold text-ink-muted">{label}</p>
-        <span className={clsx('grid size-10 shrink-0 place-items-center rounded-md [&>svg]:size-5', ICON_TONES[tone])} aria-hidden>
+        <span className={clsx('grid size-11 shrink-0 place-items-center rounded-md transition-transform duration-300 ease-spring group-hover:scale-110 group-hover:-rotate-6 [&>svg]:size-5', ICON_TONES[tone])} aria-hidden>
           {icon}
         </span>
       </div>
-      <p className="mt-1 font-display text-h1 font-bold tabular">{value}</p>
+      <p className="relative mt-1 animate-rise font-display text-h1 font-bold tabular">{value}</p>
       {delta !== undefined && (
-        <p className="mt-1 flex items-center gap-1.5 text-label font-semibold">
+        <p className="relative mt-1 flex items-center gap-1.5 text-label font-semibold">
           <span className={clsx('inline-flex items-center gap-0.5 rounded-sm px-1.5 py-0.5', good ? 'bg-success-50 text-success-600' : 'bg-danger-50 text-danger-600')}>
             {delta >= 0 ? <TrendingUp className="size-3.5" aria-hidden /> : <TrendingDown className="size-3.5" aria-hidden />}
             <span className="tabular">
@@ -75,9 +85,9 @@ export function StatCard({
 
 export function Panel({ title, lead, action, children, className, bodyClassName }: { title?: ReactNode; lead?: ReactNode; action?: ReactNode; children: ReactNode; className?: string; bodyClassName?: string }) {
   return (
-    <section className={clsx('rounded-lg border border-border bg-surface-0 shadow-card', className)}>
+    <section className={clsx('rounded-lg border border-border bg-surface-0 shadow-card transition-shadow duration-300 hover:shadow-raised', className)}>
       {(title || action) && (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-gradient-to-b from-surface-50/60 to-transparent px-5 py-4">
           <div className="min-w-0">
             {title && <h2 className="text-h3 font-bold">{title}</h2>}
             {lead && <p className="text-body-sm text-ink-muted">{lead}</p>}
@@ -104,8 +114,8 @@ export function Segmented<T extends string>({ value, onChange, options, label }:
           aria-selected={value === o.value}
           onClick={() => onChange(o.value)}
           className={clsx(
-            'inline-flex h-9 shrink-0 items-center gap-2 rounded-sm px-3 text-body-sm font-semibold transition-colors',
-            value === o.value ? 'bg-surface-0 text-ink shadow-card' : 'text-ink-muted hover:text-ink',
+            'inline-flex h-9 shrink-0 items-center gap-2 rounded-sm px-3 text-body-sm font-semibold transition-[background-color,color,box-shadow] duration-200',
+            value === o.value ? 'bg-surface-0 text-brand-600 shadow-card' : 'text-ink-muted hover:bg-surface-0/50 hover:text-ink',
           )}
         >
           {o.label}
@@ -176,6 +186,16 @@ export function BarChart({ data, format, height = 240, caption }: { data: BarDat
       <div ref={ref} className="w-full" style={{ height }}>
         {width > 0 && (
           <svg width={width} height={height} role="img" aria-label={caption} className="overflow-visible">
+            <defs>
+              <linearGradient id="qz-bar" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="var(--qz-brand-600)" stopOpacity="0.85" />
+                <stop offset="100%" stopColor="var(--qz-brand-600)" stopOpacity="0.45" />
+              </linearGradient>
+              <linearGradient id="qz-bar-hot" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="var(--qz-brand-600)" />
+                <stop offset="100%" stopColor="var(--qz-brand-700)" />
+              </linearGradient>
+            </defs>
             {ticks.map((tv) => (
               <g key={tv}>
                 <line x1={pad.left} x2={width - pad.right} y1={y(tv)} y2={y(tv)} stroke="var(--qz-border)" strokeDasharray={tv === 0 ? undefined : '3 4'} />
@@ -206,9 +226,10 @@ export function BarChart({ data, format, height = 240, caption }: { data: BarDat
                   <rect x={pad.left + band * i} y={pad.top} width={band} height={innerH} fill="transparent" />
                   <path
                     d={`M${x0},${pad.top + innerH} V${top + r} Q${x0},${top} ${x0 + r},${top} H${x0 + barW - r} Q${x0 + barW},${top} ${x0 + barW},${top + r} V${pad.top + innerH} Z`}
-                    fill="var(--qz-brand-600)"
+                    fill={i === last || active === i ? 'url(#qz-bar-hot)' : 'url(#qz-bar)'}
                     opacity={dim ? 0.35 : 1}
-                    className="transition-opacity"
+                    className="animate-grow-y transition-opacity"
+                    style={{ '--d': `${i * 35}ms` } as React.CSSProperties}
                   />
                   {i === last && active === null && (
                     <text x={cx} y={top - 8} textAnchor="middle" className="fill-[var(--qz-ink)] text-[12px] font-semibold tabular">
@@ -228,7 +249,7 @@ export function BarChart({ data, format, height = 240, caption }: { data: BarDat
       </div>
       {active !== null && width > 0 && (
         <div
-          className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full rounded-md border border-border bg-surface-0 px-3 py-2 shadow-raised"
+          className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full animate-[qz-fade_0.15s_ease-out] rounded-md border border-border bg-surface-0 px-3 py-2 shadow-raised transition-[left,top] duration-150 ease-out"
           style={{ left: pad.left + band * active + band / 2, top: y(data[active]!.value) - 10 }}
           role="status"
         >
@@ -304,7 +325,7 @@ export function SearchField({ value, onChange, placeholder, className }: { value
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="h-11 w-full rounded-pill border border-border-strong bg-surface-0 ps-10 pe-4 text-body-sm outline-none placeholder:text-ink-muted/70 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20"
+        className="h-11 w-full rounded-pill border border-border-strong bg-surface-0 ps-10 pe-4 text-body-sm outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-ink-muted/70 hover:border-brand-600/60 focus:border-brand-600 focus:shadow-[0_0_0_4px_color-mix(in_srgb,var(--qz-brand-600)_16%,transparent)]"
       />
     </label>
   )
@@ -334,7 +355,7 @@ export function IconAction({ label, onClick, children, tone = 'neutral' }: { lab
 export function MeterBar({ value, max, className }: { value: number; max: number; className?: string }) {
   return (
     <div className={clsx('h-2 w-full overflow-hidden rounded-pill bg-surface-100', className)} aria-hidden>
-      <div className="h-full rounded-pill bg-brand-600" style={{ width: `${Math.max(3, (value / max) * 100)}%` }} />
+      <div className="h-full animate-grow-x rounded-pill bg-gradient-to-r from-brand-600 to-brand-700 rtl:bg-gradient-to-l" style={{ width: `${Math.max(3, (value / max) * 100)}%` }} />
     </div>
   )
 }

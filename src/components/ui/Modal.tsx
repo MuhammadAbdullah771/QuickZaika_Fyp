@@ -51,7 +51,7 @@ export function Modal({
 
   return createPortal(
     <div className={clsx('fixed inset-0 z-50 flex', side ? 'justify-end' : 'items-end md:items-center md:justify-center md:p-6')}>
-      <div className="absolute inset-0 bg-navy-900/50 backdrop-blur-[2px]" onClick={onClose} aria-hidden />
+      <div className="absolute inset-0 animate-[qz-fade_0.25s_ease-out_both] bg-navy-900/55 backdrop-blur-sm" onClick={onClose} aria-hidden />
       <div
         ref={panel}
         role="dialog"
@@ -61,8 +61,8 @@ export function Modal({
         className={clsx(
           'relative flex w-full flex-col bg-surface-0 shadow-sheet outline-none',
           side
-            ? 'h-full max-w-md'
-            : clsx('max-h-[92dvh] rounded-t-xl md:max-h-[88dvh] md:rounded-xl', widths[size]),
+            ? 'h-full max-w-md animate-drawer-end'
+            : clsx('max-h-[92dvh] animate-sheet rounded-t-xl md:max-h-[88dvh] md:rounded-xl', widths[size]),
         )}
       >
         <div className={clsx('flex items-center gap-3 px-5 pt-4', hideTitle ? 'absolute end-0 top-0 z-10' : 'border-b border-border pb-3')}>
@@ -71,7 +71,10 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label={t('nav.close')}
-            className={clsx('grid size-10 place-items-center rounded-full', hideTitle ? 'bg-surface-0/90 shadow-card' : 'hover:bg-surface-100')}
+            className={clsx(
+              'grid size-10 place-items-center rounded-full transition-[background-color,transform] duration-300 ease-out-soft hover:rotate-90 active:scale-90',
+              hideTitle ? 'bg-surface-0/90 shadow-card backdrop-blur' : 'hover:bg-surface-100',
+            )}
           >
             <X className="size-5" />
           </button>

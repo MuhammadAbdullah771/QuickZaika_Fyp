@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { clsx } from 'clsx'
-import { Banknote, Bike, ChefHat, ChevronDown, LayoutDashboard, LogOut, MapPin, ReceiptText, ShoppingBag, ShoppingBasket, User } from 'lucide-react'
+import { ArrowUp, Banknote, Bike, ChefHat, ChevronDown, LayoutDashboard, LogOut, MapPin, ReceiptText, ShoppingBag, ShoppingBasket, User } from 'lucide-react'
 import { Logo } from '@/components/ui/Logo'
 import { Avatar } from '@/components/ui/primitives'
 import { Modal } from '@/components/ui/Modal'
@@ -12,6 +12,7 @@ import { CartPanel } from '@/features/cart/CartPanel'
 import { homeFor, logout, useSession } from '@/features/auth/session'
 import { addressesStore } from '@/mocks/api'
 import { ChatAssistant } from '@/features/assistant/ChatAssistant'
+import { WelcomeIntro } from '@/features/welcome/WelcomeIntro'
 import { LanguageToggle, ThemeToggle } from './Toggles'
 
 export interface StorefrontContext {
@@ -19,7 +20,10 @@ export interface StorefrontContext {
 }
 
 const navLink = ({ isActive }: { isActive: boolean }) =>
-  clsx('relative px-3 py-2 text-body-sm font-semibold', isActive ? 'text-brand-600 after:absolute after:inset-x-3 after:-bottom-[17px] after:h-[3px] after:rounded-pill after:bg-brand-600' : 'text-ink-muted hover:text-ink')
+  clsx(
+    'relative rounded-pill px-3.5 py-2 text-body-sm font-semibold transition-colors duration-200',
+    isActive ? 'bg-brand-50 text-brand-600' : 'text-ink-muted hover:bg-surface-100 hover:text-ink',
+  )
 
 export function StorefrontLayout() {
   const { t } = useTranslation()
@@ -32,6 +36,8 @@ export function StorefrontLayout() {
   const address = addressesStore.useStore((l) => l.find((a) => a.is_default) ?? l[0])
   const location = useLocation()
   const [scrolled, setScrolled] = useState(false)
+  const [farDown, setFarDown] = useState(false)
+  const progress = useRef<HTMLDivElement>(null)
   const [bump, setBump] = useState(0)
   const lastCount = useRef(count)
 
@@ -41,10 +47,23 @@ export function StorefrontLayout() {
   }, [location.pathname])
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
+    let frame = 0
+    const onScroll = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        const y = window.scrollY
+        setScrolled(y > 8)
+        setFarDown(y > 900)
+        const max = document.documentElement.scrollHeight - window.innerHeight
+        progress.current?.style.setProperty('transform', `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`)
+      })
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [])
 
   // Re-key the cart badge when items are added so it plays the bump animation.
@@ -62,11 +81,17 @@ export function StorefrontLayout() {
       <header
         className={clsx(
           'sticky top-0 z-40 border-b transition-[box-shadow,background-color,border-color] duration-300',
-          scrolled ? 'border-transparent bg-surface-0/85 shadow-card backdrop-blur-md' : 'border-border bg-surface-0',
+          scrolled ? 'qz-glass border-transparent shadow-card' : 'border-border bg-surface-0',
         )}
       >
+        <div
+          ref={progress}
+          className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gradient-to-r from-brand-600 via-brand-600 to-saffron-500 transition-transform duration-150 ease-out rtl:origin-right rtl:bg-gradient-to-l"
+          style={{ transform: 'scaleX(0)' }}
+          aria-hidden
+        />
         <div className="container-page flex h-[72px] items-center gap-1 sm:gap-2">
-          <Link to="/" className="shrink-0" aria-label={t('nav.home')}>
+          <Link to="/" className="shrink-0 transition-transform duration-300 ease-out-soft hover:scale-[1.03] active:scale-95" aria-label={t('nav.home')}>
             <span className="hidden sm:block">
               <Logo size={58} />
             </span>
@@ -77,9 +102,11 @@ export function StorefrontLayout() {
           {address && (
             <Link
               to={user ? '/account?tab=addresses' : '/login'}
-              className="ms-4 hidden min-w-0 items-center gap-2 rounded-pill px-3 py-2 text-body-sm hover:bg-surface-100 lg:inline-flex"
+              className="group ms-4 hidden min-w-0 items-center gap-2 rounded-pill border border-transparent px-3 py-1.5 text-body-sm transition-colors hover:border-border hover:bg-surface-50 lg:inline-flex"
             >
-              <MapPin className="size-5 shrink-0 text-brand-600" aria-hidden />
+              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-600 transition-transform duration-300 ease-spring group-hover:-translate-y-0.5">
+                <MapPin className="size-4" aria-hidden />
+              </span>
               <span className="min-w-0 leading-tight">
                 <span className="block text-label text-ink-muted">{t('home.deliverTo')}</span>
                 <span className="block max-w-52 truncate font-semibold">
@@ -115,13 +142,13 @@ export function StorefrontLayout() {
               <Link
                 to="/login"
                 state={{ from: location.pathname }}
-                className="ms-1 inline-flex h-10 shrink-0 items-center rounded-md border border-ink px-3 text-body-sm font-semibold whitespace-nowrap hover:bg-surface-100 sm:px-4"
+                className="ms-1 inline-flex h-10 shrink-0 items-center rounded-pill border border-border-strong px-3 text-body-sm font-semibold whitespace-nowrap transition-colors hover:border-brand-600 hover:text-brand-600 sm:px-4"
               >
                 {t('nav.signIn')}
               </Link>
               <Link
                 to="/register"
-                className="ms-1 hidden h-10 shrink-0 items-center rounded-md bg-brand-600 px-4 text-body-sm font-semibold whitespace-nowrap text-ink-inverse hover:bg-brand-700 sm:inline-flex"
+                className="qz-shine relative ms-1 hidden h-10 shrink-0 items-center overflow-hidden rounded-pill bg-brand-600 bg-gradient-brand px-4 text-body-sm font-semibold whitespace-nowrap text-white shadow-[0_4px_14px_-6px_rgb(40_102_255/0.6)] transition-[transform,box-shadow] duration-200 hover:-translate-y-px hover:shadow-glow active:scale-95 sm:inline-flex"
               >
                 {t('nav.signUp')}
               </Link>
@@ -131,13 +158,16 @@ export function StorefrontLayout() {
             type="button"
             onClick={() => setCartOpen(true)}
             aria-label={t('cart.open', { count })}
-            className="relative ms-1 inline-flex size-10 items-center justify-center rounded-pill text-ink transition-transform hover:bg-surface-100 active:scale-90"
+            className={clsx(
+              'relative ms-1 inline-flex size-10 items-center justify-center rounded-pill transition-[transform,background-color,color] duration-200 active:scale-90',
+              count > 0 ? 'bg-brand-50 text-brand-600 hover:bg-brand-100' : 'text-ink hover:bg-surface-100',
+            )}
           >
             <ShoppingBag key={`bag-${bump}`} className={clsx('size-6', bump > 0 && 'animate-wiggle')} />
             {count > 0 && (
               <span
                 key={bump}
-                className="absolute -end-0.5 -top-0.5 grid h-5 min-w-5 animate-bump place-items-center rounded-pill bg-saffron-500 px-1 text-[11px] font-bold text-navy-900 tabular"
+                className="absolute -end-1 -top-1 grid h-5 min-w-5 animate-bump place-items-center rounded-pill bg-saffron-500 bg-gradient-saffron px-1 text-[11px] font-bold text-navy-900 shadow-glow-saffron ring-2 ring-surface-0 tabular"
               >
                 {count}
               </span>
@@ -155,9 +185,13 @@ export function StorefrontLayout() {
       {count > 0 && cart.restaurant && (location.pathname === '/' || location.pathname === '/restaurants') && (
         <>
           <div className="h-24 md:hidden" aria-hidden />
-          <div className="fixed inset-x-0 bottom-0 z-40 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:hidden">
-            <button type="button" onClick={() => setCartOpen(true)} className="flex h-14 w-full items-center gap-3 rounded-pill bg-brand-600 px-5 text-ink-inverse shadow-raised">
-              <span className="grid size-8 place-items-center rounded-full bg-white/20 text-body-sm font-bold tabular">{count}</span>
+          <div className="fixed inset-x-0 bottom-0 z-40 animate-sheet p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:hidden">
+            <button
+              type="button"
+              onClick={() => setCartOpen(true)}
+              className="qz-shine relative flex h-14 w-full items-center gap-3 overflow-hidden rounded-pill bg-brand-600 bg-gradient-brand px-5 text-white shadow-glow transition-transform active:scale-[0.98]"
+            >
+              <span key={bump} className="grid size-8 animate-bump place-items-center rounded-full bg-white/20 text-body-sm font-bold tabular">{count}</span>
               <span className="min-w-0 flex-1 text-start">
                 <span className="block leading-tight font-semibold">{t('cart.view')}</span>
                 <span className="block truncate text-label opacity-80">{name(cart.restaurant)}</span>
@@ -168,7 +202,8 @@ export function StorefrontLayout() {
         </>
       )}
 
-      <footer className="border-t border-border bg-surface-50">
+      <footer className="relative border-t border-border bg-surface-50">
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-600/50 to-transparent" aria-hidden />
         <div className="container-page grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div className="space-y-4">
             <Logo size={68} />
@@ -211,6 +246,22 @@ export function StorefrontLayout() {
         </div>
       </footer>
 
+      <button
+        type="button"
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        aria-label={t('nav.backToTop')}
+        tabIndex={farDown ? 0 : -1}
+        aria-hidden={!farDown}
+        className={clsx(
+          'fixed start-6 bottom-6 z-40 hidden size-12 place-items-center rounded-full border border-border bg-surface-0 text-brand-600 shadow-raised transition-[opacity,transform,box-shadow] duration-300 ease-out-soft hover:-translate-y-1 hover:shadow-glow md:grid',
+          farDown ? 'opacity-100' : 'pointer-events-none translate-y-4 opacity-0',
+        )}
+      >
+        <ArrowUp className="size-5" aria-hidden />
+      </button>
+
+      <WelcomeIntro />
+
       <ChatAssistant lifted={count > 0 && (location.pathname === '/' || location.pathname === '/restaurants' || location.pathname.startsWith('/r/'))} />
 
       <Modal open={cartOpen} onClose={() => setCartOpen(false)} title={t('cart.title')} side>
@@ -242,11 +293,12 @@ function VerticalTabs() {
               to={to}
               aria-current={active ? 'page' : undefined}
               className={clsx(
-                'relative flex h-12 items-center gap-2 px-3 text-body-sm font-semibold whitespace-nowrap transition-colors sm:px-4',
-                active ? 'text-brand-600 after:absolute after:inset-x-2 after:bottom-0 after:h-[3px] after:rounded-t-pill after:bg-brand-600' : 'text-ink-muted hover:text-ink',
+                'group relative flex h-12 items-center gap-2 px-3 text-body-sm font-semibold whitespace-nowrap transition-colors sm:px-4',
+                'after:absolute after:inset-x-2 after:bottom-0 after:h-[3px] after:rounded-t-pill after:bg-brand-600 after:transition-transform after:duration-300 after:ease-out-soft',
+                active ? 'text-brand-600 after:scale-x-100' : 'text-ink-muted after:scale-x-0 hover:text-ink hover:after:scale-x-50',
               )}
             >
-              <I className="size-[18px]" aria-hidden />
+              <I className="size-[18px] transition-transform duration-300 ease-spring group-hover:-translate-y-0.5 group-hover:scale-110" aria-hidden />
               {label}
               {isNew && <span className="rounded-pill bg-saffron-500 px-1.5 text-[10px] leading-4 font-bold text-navy-900 uppercase">{t('vertical.new')}</span>}
             </Link>
@@ -261,7 +313,7 @@ function FooterCol({ title, children }: { title: string; children: React.ReactNo
   return (
     <div>
       <h2 className="text-body font-bold">{title}</h2>
-      <div className="mt-3 flex flex-col gap-2.5 text-body-sm [&_a]:text-ink [&_a:hover]:text-brand-600">{children}</div>
+      <div className="mt-3 flex flex-col items-start gap-2.5 text-body-sm [&_a]:text-ink [&_a]:transition-[color,transform] [&_a]:duration-200 [&_a:hover]:translate-x-1 [&_a:hover]:text-brand-600 rtl:[&_a:hover]:-translate-x-1">{children}</div>
     </div>
   )
 }
@@ -288,16 +340,24 @@ function UserMenu() {
     }
   }, [open])
 
-  const item = 'flex w-full items-center gap-3 rounded-sm px-3 py-2.5 text-body-sm font-semibold hover:bg-surface-100'
+  const item =
+    'flex w-full items-center gap-3 rounded-sm px-3 py-2.5 text-body-sm font-semibold transition-[background-color,padding] duration-200 hover:bg-surface-100 hover:ps-4 [&>svg]:text-ink-muted'
   const panel = homeFor(user.role)
 
   return (
     <div ref={ref} className="relative ms-1">
-      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-haspopup="menu" aria-label={t('account.title')} className="rounded-full">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-haspopup="menu"
+        aria-label={t('account.title')}
+        className={clsx('rounded-full ring-2 ring-offset-2 ring-offset-surface-0 transition-[box-shadow] duration-200 hover:ring-brand-600/50', open ? 'ring-brand-600' : 'ring-transparent')}
+      >
         <Avatar src={user.avatar_url} name={user.name} size={38} />
       </button>
       {open && (
-        <div role="menu" className="absolute end-0 top-12 w-60 rounded-md border border-border bg-surface-0 p-1.5 shadow-raised">
+        <div role="menu" className="absolute end-0 top-12 w-60 animate-menu rounded-lg border border-border bg-surface-0 p-1.5 shadow-raised">
           <div className="border-b border-border px-3 py-2.5">
             <p className="truncate font-semibold">{user.name}</p>
             <p className="truncate text-label text-ink-muted">{user.email}</p>
@@ -323,7 +383,7 @@ function UserMenu() {
               logout()
               navigate('/')
             }}
-            className={clsx(item, 'text-danger-600')}
+            className={clsx(item, 'text-danger-600 hover:bg-danger-50 [&>svg]:!text-danger-600')}
           >
             <LogOut className="size-4" aria-hidden />
             {t('auth.logout')}

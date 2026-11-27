@@ -17,10 +17,16 @@ export function ProductTile({ item, restaurant, onOpen }: { item: MenuItem; rest
   // Items with options, or a cart from another store, go through the item sheet (it handles the swap prompt).
   const quickAdd = () => (item.option_groups.length || conflictsWith(restaurant.id) ? onOpen() : addToCart(restaurant, item, [], 1))
   return (
-    <div className={clsx('relative flex h-full flex-col rounded-md border bg-surface-0 p-2.5 transition duration-300', qty ? 'border-brand-600' : 'border-border hover:-translate-y-0.5 hover:shadow-raised', !item.is_available && 'opacity-60')}>
+    <div
+      className={clsx(
+        'group relative flex h-full flex-col rounded-lg border bg-surface-0 p-2.5 transition duration-300 ease-out-soft',
+        qty ? 'border-brand-600 shadow-glow' : 'border-border shadow-card hover:shadow-hover',
+        !item.is_available && 'opacity-60',
+      )}
+    >
       <button type="button" onClick={onOpen} disabled={!item.is_available} className="text-start">
-        <span className="relative block overflow-hidden rounded-sm bg-surface-50">
-          <FoodImage src={item.image_url} alt="" seed={`${item.id}${item.name}`} className="aspect-square w-full" />
+        <span className="relative block overflow-hidden rounded-md bg-surface-50">
+          <FoodImage src={item.image_url} alt="" seed={`${item.id}${item.name}`} className="aspect-square w-full transition-transform duration-500 ease-out-soft group-hover:scale-105" />
           {item.discount_percent > 0 && (
             <span className="absolute start-1.5 top-1.5 rounded-sm bg-danger-600 px-1.5 py-0.5 text-label font-bold text-white">−{item.discount_percent}%</span>
           )}
@@ -42,9 +48,9 @@ export function ProductTile({ item, restaurant, onOpen }: { item: MenuItem; rest
               type="button"
               onClick={quickAdd}
               aria-label={t('shops.addItem', { name: name(item) })}
-              className="flex h-9 w-full items-center justify-center gap-1 rounded-pill border border-brand-600 text-body-sm font-bold text-brand-600 transition-colors hover:bg-brand-600 hover:text-white"
+              className="group/add flex h-9 w-full items-center justify-center gap-1 rounded-pill border border-brand-600 text-body-sm font-bold text-brand-600 transition-[background-color,color,box-shadow,transform] duration-200 hover:border-transparent hover:bg-brand-600 hover:bg-gradient-brand hover:text-white hover:shadow-glow active:scale-95"
             >
-              <Plus className="size-4" aria-hidden />
+              <Plus className="size-4 transition-transform duration-300 ease-spring group-hover/add:rotate-90" aria-hidden />
               {t('shops.add')}
             </button>
           )}
