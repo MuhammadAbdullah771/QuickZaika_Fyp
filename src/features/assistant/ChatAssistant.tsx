@@ -16,8 +16,8 @@ interface Msg extends Partial<BotReply> {
 const NUDGE_KEY = 'qz.bot.nudged'
 let seq = 0
 
-/** Floating "Zaika Assistant" chat. `lifted` moves it above a mobile bottom bar (cart). */
-export function ChatAssistant({ lifted }: { lifted?: boolean }) {
+/** Floating "Zaika Assistant" chat. `mobileBottom` (px) keeps it above phone bottom bars. */
+export function ChatAssistant({ mobileBottom = 16 }: { mobileBottom?: number }) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const [typing, setTyping] = useState(false)
@@ -81,12 +81,15 @@ export function ChatAssistant({ lifted }: { lifted?: boolean }) {
   const quick = ['track', 'deals', 'biryani', 'pay', 'grocery', 'help'] as const
 
   return (
-    <div className={clsx('fixed end-4 z-50 flex flex-col items-end gap-3 transition-[bottom] duration-300 md:end-6 md:bottom-6', lifted ? 'bottom-24' : 'bottom-4')}>
+    <div
+      className="fixed end-4 bottom-[var(--qz-chat-b)] z-50 flex flex-col items-end gap-3 transition-[bottom] duration-300 md:end-6 md:bottom-6"
+      style={{ '--qz-chat-b': `${mobileBottom}px` } as React.CSSProperties}
+    >
       {open && (
         <section
           role="dialog"
           aria-label={t('bot.title')}
-          className="animate-chat flex h-[min(580px,calc(100dvh-140px))] w-[min(390px,calc(100vw-32px))] origin-bottom-right flex-col overflow-hidden rounded-lg border border-border bg-surface-0 shadow-raised rtl:origin-bottom-left"
+          className="animate-chat flex h-[min(580px,calc(100dvh-var(--qz-chat-b)-140px))] md:h-[min(580px,calc(100dvh-140px))] w-[min(390px,calc(100vw-32px))] origin-bottom-right flex-col overflow-hidden rounded-lg border border-border bg-surface-0 shadow-raised rtl:origin-bottom-left"
         >
           <header className="relative flex items-center gap-3 overflow-hidden bg-brand-fill px-4 py-3 text-white">
             <span aria-hidden className="animate-drift pointer-events-none absolute -end-10 -top-12 size-36 rounded-full bg-white/10" />

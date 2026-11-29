@@ -558,7 +558,7 @@
 
 /* Interactive card: lifts with a tinted shadow and a brand-tinted border. */
 .qz-lift {
-  transition: transform 0.35s var(--qz-ease-out), box-shadow 0.35s var(--qz-ease-out), border-color 0.35s var(--qz-ease-out);
+  transition: transform 0.35s var(--qz-ease-out), scale 0.15s ease-out, box-shadow 0.35s var(--qz-ease-out), border-color 0.35s var(--qz-ease-out);
 }
 @media (hover: hover) {
   .qz-lift:hover {
@@ -693,7 +693,55 @@
   opacity: 0.6;
 }
 
+/* ---- Mobile: dish marquee, floating tab bar, tap feedback. */
+
+@keyframes qz-marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes qz-marquee-rtl {
+  to { transform: translateX(50%); }
+}
+@keyframes qz-icon-pop {
+  0% { transform: scale(0.6) translateY(4px); }
+  60% { transform: scale(1.18) translateY(-2px); }
+  100% { transform: none; }
+}
+@keyframes qz-tabbar-in {
+  from { opacity: 0; transform: translateY(120%); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Track holds the list twice; sliding by half loops seamlessly. */
+@utility animate-marquee {
+  animation: qz-marquee var(--dur, 38s) linear infinite;
+  &:where([dir="rtl"], [dir="rtl"] *) { animation-name: qz-marquee-rtl; }
+}
+@utility animate-icon-pop {
+  animation: qz-icon-pop 0.45s var(--qz-ease-spring) both;
+}
+@utility animate-tabbar {
+  animation: qz-tabbar-in 0.5s var(--qz-ease-out) 0.2s both;
+}
+
+.qz-marquee-mask {
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+/* Floating glass island for the mobile tab bar. */
+.qz-tabbar {
+  background: color-mix(in srgb, var(--qz-surface-0) 82%, transparent);
+  backdrop-filter: blur(18px) saturate(1.6);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  border: 1px solid color-mix(in srgb, var(--qz-border) 70%, transparent);
+  box-shadow: 0 18px 40px -18px rgb(11 27 77 / 0.45), 0 2px 6px -2px rgb(11 27 77 / 0.12);
+}
+
+@media (hover: none) {
+  a, button { -webkit-tap-highlight-color: transparent; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .animate-marquee { animation: none; }
   .qz-curtain { transition: opacity 0.2s; clip-path: none; }
   .qz-curtain[data-leaving] { opacity: 0; clip-path: none; }
   .qz-lift:hover { transform: none; }

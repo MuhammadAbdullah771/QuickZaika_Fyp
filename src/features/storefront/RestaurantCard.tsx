@@ -21,7 +21,7 @@ export function RestaurantCard({ r, className }: { r: RestaurantSummary; classNa
   return (
     <article className={clsx('group', className)}>
       {/* The lift lives on this inner box: grid stagger rules own the article's transform. */}
-      <div className="qz-lift relative h-full rounded-lg border border-border bg-surface-0 p-2 shadow-card">
+      <div className="qz-lift relative h-full rounded-lg border border-border bg-surface-0 p-2 shadow-card active:scale-[0.98]">
       <Link to={`/r/${r.slug}`} onClick={() => r.ad_id && trackAdClick(r.ad_id)} className="block rounded-md focus-visible:outline-offset-4">
         <div className="relative aspect-[16/9] overflow-hidden rounded-md bg-surface-100">
           <CoverImage

@@ -13,6 +13,7 @@ import { homeFor, logout, useSession } from '@/features/auth/session'
 import { addressesStore } from '@/mocks/api'
 import { ChatAssistant } from '@/features/assistant/ChatAssistant'
 import { WelcomeIntro } from '@/features/welcome/WelcomeIntro'
+import { MobileTabBar } from './MobileTabBar'
 import { LanguageToggle, ThemeToggle } from './Toggles'
 
 export interface StorefrontContext {
@@ -40,6 +41,9 @@ export function StorefrontLayout() {
   const progress = useRef<HTMLDivElement>(null)
   const [bump, setBump] = useState(0)
   const lastCount = useRef(count)
+  const tabs = !NO_TABS.some((p) => location.pathname === p || location.pathname.startsWith(`${p}/`))
+  // Unfinished cart summary above the tab bar while browsing (restaurant pages have their own bar).
+  const strip = tabs && count > 0 && !!cart.restaurant && ['/', '/restaurants', '/shops'].includes(location.pathname)
 
   useEffect(() => {
     setCartOpen(false)
@@ -159,7 +163,8 @@ export function StorefrontLayout() {
             onClick={() => setCartOpen(true)}
             aria-label={t('cart.open', { count })}
             className={clsx(
-              'relative ms-1 inline-flex size-10 items-center justify-center rounded-pill transition-[transform,background-color,color] duration-200 active:scale-90',
+              'relative ms-1 size-10 items-center justify-center rounded-pill transition-[transform,background-color,color] duration-200 active:scale-90',
+              tabs ? 'hidden md:inline-flex' : 'inline-flex',
               count > 0 ? 'bg-brand-50 text-brand-600 hover:bg-brand-100' : 'text-ink hover:bg-surface-100',
             )}
           >
@@ -180,27 +185,6 @@ export function StorefrontLayout() {
       <main id="main" key={location.pathname} className="animate-page flex-1 bg-surface-0">
         <Outlet context={{ openCart: () => setCartOpen(true) } satisfies StorefrontContext} />
       </main>
-
-      {/* Mobile: keep an unfinished cart one tap away while browsing (restaurant pages have their own bar). */}
-      {count > 0 && cart.restaurant && (location.pathname === '/' || location.pathname === '/restaurants') && (
-        <>
-          <div className="h-24 md:hidden" aria-hidden />
-          <div className="fixed inset-x-0 bottom-0 z-40 animate-sheet p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:hidden">
-            <button
-              type="button"
-              onClick={() => setCartOpen(true)}
-              className="qz-shine relative flex h-14 w-full items-center gap-3 overflow-hidden rounded-pill bg-brand-600 bg-gradient-brand px-5 text-white shadow-glow transition-transform active:scale-[0.98]"
-            >
-              <span key={bump} className="grid size-8 animate-bump place-items-center rounded-full bg-white/20 text-body-sm font-bold tabular">{count}</span>
-              <span className="min-w-0 flex-1 text-start">
-                <span className="block leading-tight font-semibold">{t('cart.view')}</span>
-                <span className="block truncate text-label opacity-80">{name(cart.restaurant)}</span>
-              </span>
-              <span className="font-bold tabular">{formatPKR(cartSubtotal(cart))}</span>
-            </button>
-          </div>
-        </>
-      )}
 
       <footer className="relative border-t border-border bg-surface-50">
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-600/50 to-transparent" aria-hidden />
@@ -260,9 +244,45 @@ export function StorefrontLayout() {
         <ArrowUp className="size-5" aria-hidden />
       </button>
 
+      {/* Phones: room under the footer so the floating tab bar never covers content. */}
+      {tabs && <div className={clsx('md:hidden', strip ? 'h-[156px]' : 'h-24')} aria-hidden />}
+      {tabs && (
+        <MobileTabBar
+          count={count}
+          bump={bump}
+          onCart={() => setCartOpen(true)}
+          strip={
+            strip && (
+              <button
+                type="button"
+                onClick={() => setCartOpen(true)}
+                className="qz-shine relative mb-2 flex h-12 w-full animate-sheet items-center gap-3 overflow-hidden rounded-pill bg-navy-900 ps-2 pe-4 text-white shadow-raised transition-transform active:scale-[0.98] dark:bg-brand-600 dark:bg-gradient-brand"
+              >
+                <span key={bump} className="grid size-8 animate-bump place-items-center rounded-full bg-saffron-500 bg-gradient-saffron text-body-sm font-bold text-navy-900 tabular">{count}</span>
+                <span className="min-w-0 flex-1 truncate text-start text-body-sm">
+                  <span className="font-semibold">{t('cart.view')}</span>
+                  <span className="opacity-70"> · {name(cart.restaurant!)}</span>
+                </span>
+                <span className="text-body-sm font-bold tabular">{formatPKR(cartSubtotal(cart))}</span>
+              </button>
+            )
+          }
+        />
+      )}
+
       <WelcomeIntro />
 
-      <ChatAssistant lifted={count > 0 && (location.pathname === '/' || location.pathname === '/restaurants' || location.pathname.startsWith('/r/'))} />
+      <ChatAssistant
+        mobileBottom={
+          tabs
+            ? strip
+              ? 172
+              : 112
+            : count > 0 && location.pathname.startsWith('/r/')
+              ? 96
+              : 16
+        }
+      />
 
       <Modal open={cartOpen} onClose={() => setCartOpen(false)} title={t('cart.title')} side>
         <CartPanel onNavigate={() => setCartOpen(false)} />
@@ -272,6 +292,8 @@ export function StorefrontLayout() {
 }
 
 const VERTICAL_PAGES = ['/', '/restaurants', '/shops']
+// Pages with their own bottom bar or a focused task: no tab bar there.
+const NO_TABS = ['/r', '/checkout', '/login', '/register', '/forgot-password', '/reset-password', '/verify-email']
 
 /** Service switcher under the header: food delivery, pick-up, grocery & shops, home chefs. */
 function VerticalTabs() {

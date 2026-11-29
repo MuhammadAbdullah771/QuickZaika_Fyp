@@ -84,7 +84,7 @@ export default function HomePage() {
         <div className="pointer-events-none absolute -end-32 -top-40 size-[520px] animate-blob bg-white/[0.08] blur-[2px]" aria-hidden />
         <div className="pointer-events-none absolute -bottom-48 start-1/3 size-[420px] animate-blob rounded-full bg-navy-900/25 [animation-delay:-6s]" aria-hidden />
         <div className="pointer-events-none absolute top-1/3 -start-24 size-64 animate-drift rounded-full bg-saffron-500/15 blur-3xl" aria-hidden />
-        <div className="container-page relative grid items-center gap-8 pt-10 pb-20 md:pt-12 lg:grid-cols-[1.1fr_1fr] lg:pt-14 lg:pb-24">
+        <div className="container-page relative grid items-center gap-8 pt-8 pb-7 sm:pt-10 sm:pb-20 md:pt-12 lg:grid-cols-[1.1fr_1fr] lg:pt-14 lg:pb-24">
           <div className="max-w-xl">
             <p className="mb-4 inline-flex animate-rise items-center gap-2 rounded-pill border border-white/20 bg-white/10 py-1 ps-1 pe-3 text-label font-semibold backdrop-blur-sm">
               <span className="relative grid size-5 place-items-center rounded-full bg-saffron-500 text-navy-900">
@@ -153,6 +153,7 @@ export default function HomePage() {
 
           <HeroVisual />
         </div>
+        <DishMarquee />
       </section>
 
       {/* Services: overlaps the hero like a launcher */}
@@ -163,7 +164,7 @@ export default function HomePage() {
               <Link
                 to={s.to}
                 onPointerMove={spotlight}
-                className="qz-spotlight group relative flex h-full min-h-32 overflow-hidden rounded-xl border border-border bg-surface-0 p-4 shadow-raised transition duration-300 ease-out-soft hover:-translate-y-1.5 hover:border-brand-600/40 hover:shadow-hover md:min-h-40 md:p-5"
+                className="qz-spotlight group relative flex h-full min-h-32 overflow-hidden rounded-xl border border-border bg-surface-0 p-4 shadow-raised transition duration-300 ease-out-soft hover:-translate-y-1.5 hover:border-brand-600/40 hover:shadow-hover active:scale-[0.98] md:min-h-40 md:p-5"
               >
                 <span className="relative z-10 flex max-w-[62%] flex-col">
                   <span className="flex items-center gap-1.5 text-body font-extrabold md:text-h3">
@@ -418,6 +419,26 @@ export default function HomePage() {
 }
 
 /** Hero art: the Quick Zaika panda chef in front of a hot plate. */
+const MARQUEE = ['chicken-biryani', 'seekh-kabab', 'chicken-karahi', 'nalli-nihari', 'zinger', 'tikka-pizza', 'samosa', 'ras-malai', 'chai-cup', 'haleem']
+
+/** Phones only: an endless, gently bobbing strip of dishes in place of the hero illustration. */
+function DishMarquee() {
+  return (
+    <div className="qz-marquee-mask relative overflow-hidden pt-1 pb-[76px] sm:hidden" aria-hidden>
+      <div className="flex w-max animate-marquee gap-3 pe-3" style={{ '--dur': '36s' } as React.CSSProperties}>
+        {[...MARQUEE, ...MARQUEE].map((d, i) => (
+          <span
+            key={i}
+            className={clsx('block shrink-0 overflow-hidden rounded-full shadow-[0_12px_24px_-10px_rgb(11_27_77/0.6)] ring-[3px] ring-white/30', i % 2 ? 'mt-4 size-16' : 'size-[72px]')}
+          >
+            <img src={`/images/food/${d}.webp`} alt="" loading="lazy" className="size-full object-cover" />
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function HeroVisual() {
   const { t } = useTranslation()
   return (

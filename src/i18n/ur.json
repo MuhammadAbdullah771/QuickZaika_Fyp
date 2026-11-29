@@ -18,7 +18,13 @@
     "skip": "مواد پر جائیں",
     "backToTop": "اوپر جائیں",
     "signUp": "سائن اپ",
-    "shops": "گروسری اور دکانیں"
+    "shops": "گروسری اور دکانیں",
+    "tabs": "فوری نیویگیشن",
+    "tabHome": "ہوم",
+    "tabExplore": "تلاش",
+    "tabCart": "ٹوکری",
+    "tabOrders": "آرڈرز",
+    "tabAccount": "اکاؤنٹ"
   },
   "common": {
     "cancel": "منسوخ",

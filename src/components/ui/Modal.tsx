@@ -45,6 +45,34 @@ export function Modal({
     }
   }, [open, onClose])
 
+  // Phones: drag the sheet's handle down to dismiss it.
+  const drag = useRef<{ y: number; dy: number } | null>(null)
+  const onDown = (e: React.PointerEvent) => {
+    if (side || window.matchMedia('(min-width: 768px)').matches) return
+    drag.current = { y: e.clientY, dy: 0 }
+    e.currentTarget.setPointerCapture(e.pointerId)
+    if (panel.current) {
+      // The entrance animation's fill would override the inline transform.
+      panel.current.style.animation = 'none'
+      panel.current.style.transition = 'none'
+    }
+  }
+  const onMove = (e: React.PointerEvent) => {
+    if (!drag.current || !panel.current) return
+    drag.current.dy = Math.max(0, e.clientY - drag.current.y)
+    panel.current.style.transform = `translateY(${drag.current.dy}px)`
+  }
+  const onUp = () => {
+    const d = drag.current
+    drag.current = null
+    if (!d || !panel.current) return
+    panel.current.style.transition = 'transform 0.3s var(--qz-ease-out)'
+    if (d.dy > 110) {
+      panel.current.style.transform = 'translateY(100%)'
+      window.setTimeout(onClose, 220)
+    } else panel.current.style.transform = ''
+  }
+
   if (!open) return null
 
   const widths = { sm: 'md:max-w-md', md: 'md:max-w-lg', lg: 'md:max-w-2xl' }
@@ -65,7 +93,19 @@ export function Modal({
             : clsx('max-h-[92dvh] animate-sheet rounded-t-xl md:max-h-[88dvh] md:rounded-xl', widths[size]),
         )}
       >
-        <div className={clsx('flex items-center gap-3 px-5 pt-4', hideTitle ? 'absolute end-0 top-0 z-10' : 'border-b border-border pb-3')}>
+        {!side && (
+          <div
+            onPointerDown={onDown}
+            onPointerMove={onMove}
+            onPointerUp={onUp}
+            onPointerCancel={onUp}
+            className={clsx('flex touch-none justify-center pt-2.5 pb-1 md:hidden', hideTitle && 'absolute inset-x-0 top-0 z-20 h-8')}
+            aria-hidden
+          >
+            <span className={clsx('h-1.5 w-11 rounded-pill', hideTitle ? 'bg-white/80 shadow-card' : 'bg-border-strong')} />
+          </div>
+        )}
+        <div className={clsx('flex items-center gap-3 px-5 pt-4', hideTitle ? 'absolute end-0 top-0 z-10' : 'border-b border-border pb-3', !side && !hideTitle && 'max-md:pt-1')}>
           {!hideTitle && <h2 className="me-auto text-h3 font-bold">{title}</h2>}
           <button
             type="button"

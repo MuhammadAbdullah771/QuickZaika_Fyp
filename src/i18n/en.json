@@ -18,7 +18,13 @@
     "skip": "Skip to content",
     "backToTop": "Back to top",
     "signUp": "Sign up",
-    "shops": "Grocery & shops"
+    "shops": "Grocery & shops",
+    "tabs": "Quick navigation",
+    "tabHome": "Home",
+    "tabExplore": "Explore",
+    "tabCart": "Cart",
+    "tabOrders": "Orders",
+    "tabAccount": "Account"
   },
   "common": {
     "cancel": "Cancel",

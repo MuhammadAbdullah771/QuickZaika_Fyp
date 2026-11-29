@@ -213,7 +213,7 @@ export default function RestaurantPage() {
                   className="h-10 w-full rounded-pill border-0 bg-surface-100 ps-10 pe-4 text-body-sm outline-none focus:ring-2 focus:ring-brand-600/40"
                 />
               </div>
-              <div ref={tabsRef} className="flex gap-1 overflow-x-auto [scrollbar-width:none]" role="tablist" aria-label={t('rest.categories')}>
+              <div ref={tabsRef} className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="tablist" aria-label={t('rest.categories')}>
                 {categories.map((c) => (
                   <button
                     key={c.id}
@@ -223,8 +223,10 @@ export default function RestaurantPage() {
                     aria-selected={activeCat === c.id}
                     onClick={() => jump(c.id)}
                     className={clsx(
-                      'relative h-11 shrink-0 px-3.5 text-body-sm font-semibold transition-colors',
-                      activeCat === c.id ? 'text-brand-600 after:absolute after:inset-x-2 after:bottom-0 after:h-[3px] after:rounded-pill after:bg-brand-600' : 'text-ink-muted hover:text-ink',
+                      'relative h-9 shrink-0 rounded-pill px-4 text-body-sm font-semibold whitespace-nowrap transition-[background-color,color,box-shadow,transform] duration-300 ease-out-soft active:scale-95',
+                      activeCat === c.id
+                        ? 'bg-brand-600 bg-gradient-brand text-white shadow-glow dark:text-white'
+                        : 'bg-surface-100 text-ink-muted hover:bg-brand-50 hover:text-brand-600',
                     )}
                   >
                     {name(c)}
