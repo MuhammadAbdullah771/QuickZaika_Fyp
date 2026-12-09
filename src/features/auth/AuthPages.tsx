@@ -40,9 +40,6 @@ function AuthShell({ title, lead, children, footer }: { title: string; lead?: st
           <img src="/images/food/cover-biryani.webp" alt="" className="absolute inset-0 size-full scale-110 object-cover motion-safe:animate-[qz-drift_24s_ease-in-out_infinite]" />
           <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/45 to-navy-900/5" />
           <div className="absolute inset-0 bg-gradient-to-br from-brand-600/30 to-transparent mix-blend-multiply" />
-          <div className="qz-glass absolute start-8 top-8 animate-pop rounded-lg border border-white/50 px-3 py-2 shadow-raised" style={{ '--d': '200ms' } as React.CSSProperties}>
-            <Logo size={40} />
-          </div>
           <div className="absolute inset-x-8 bottom-8 text-white">
             <p className="animate-rise font-display text-[34px] leading-[40px] font-extrabold tracking-[-0.02em]" style={{ '--d': '250ms' } as React.CSSProperties}>
               {t('home.title')}
