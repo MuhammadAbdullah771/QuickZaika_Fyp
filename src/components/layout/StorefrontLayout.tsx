@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { clsx } from 'clsx'
-import { ArrowUp, Banknote, Bike, ChefHat, ChevronDown, LayoutDashboard, LogOut, MapPin, ReceiptText, ShoppingBag, ShoppingBasket, User } from 'lucide-react'
+import { ArrowUp, Banknote, MessageSquareHeart, Bike, ChefHat, ChevronDown, LayoutDashboard, LogOut, MapPin, ReceiptText, ShoppingBag, ShoppingBasket, User } from 'lucide-react'
 import { Logo } from '@/components/ui/Logo'
 import { Avatar } from '@/components/ui/primitives'
 import { Modal } from '@/components/ui/Modal'
@@ -14,6 +14,7 @@ import { addressesStore } from '@/mocks/api'
 import { ChatAssistant } from '@/features/assistant/ChatAssistant'
 import { WelcomeIntro } from '@/features/welcome/WelcomeIntro'
 import { InstallPrompt } from '@/features/pwa/InstallPrompt'
+import { FeedbackDialog } from '@/features/feedback/FeedbackDialog'
 import { MobileTabBar } from './MobileTabBar'
 import { LanguageToggle, ThemeToggle } from './Toggles'
 
@@ -35,6 +36,7 @@ export function StorefrontLayout() {
   const name = useLocalName()
   const user = useSession()
   const [cartOpen, setCartOpen] = useState(false)
+  const [feedbackOpen, setFeedbackOpen] = useState(false)
   const address = addressesStore.useStore((l) => l.find((a) => a.is_default) ?? l[0])
   const location = useLocation()
   const [scrolled, setScrolled] = useState(false)
@@ -141,7 +143,7 @@ export function StorefrontLayout() {
           <LanguageToggle />
           <ThemeToggle />
           {user ? (
-            <UserMenu />
+            <UserMenu onFeedback={() => setFeedbackOpen(true)} />
           ) : (
             <>
               <Link
@@ -203,6 +205,10 @@ export function StorefrontLayout() {
             <Link to="/restaurants?cuisine=biryani">Biryani</Link>
             <Link to="/restaurants?cuisine=bbq">BBQ</Link>
             <Link to="/orders">{t('nav.orders')}</Link>
+            <button type="button" onClick={() => setFeedbackOpen(true)} className="inline-flex items-center gap-1.5 font-semibold text-brand-600 transition-transform duration-200 hover:translate-x-1 rtl:hover:-translate-x-1">
+              <MessageSquareHeart className="size-4" aria-hidden />
+              {t('feedback.button')}
+            </button>
           </FooterCol>
           <FooterCol title={t('footer.partnerTitle')}>
             <Link to="/partner" aria-label={t('nav.partner')} className="!block w-fit">
@@ -225,27 +231,34 @@ export function StorefrontLayout() {
           </FooterCol>
         </div>
         <div className="border-t border-border">
-          <div className="container-page flex flex-col gap-4 py-5 text-label text-ink-muted md:flex-row md:items-center md:justify-between">
+          <div className="container-page flex flex-col gap-3 py-4 text-label text-ink-muted lg:flex-row lg:items-center lg:justify-between">
             <p>
               © {year} Quick Zaika. {t('footer.rights')}
             </p>
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-              <p>
-                <span className="font-semibold text-ink">{t('footer.devTeam')}:</span>{' '}
-                <a href="https://9digitalsolutions.online" target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-600 hover:underline">
-                  Muhammad Abdullah
-                </a>
-                {' · '}
-                <span>Shahryar Khan</span>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span className="font-semibold text-ink">{t('footer.devTeam')}:</span>
+                {DEV_TEAM.map((m, i) => (
+                  <span key={m.name} className="inline-flex items-center gap-2">
+                    {i > 0 && <span className="text-ink-muted" aria-hidden>·</span>}
+                    {m.href ? (
+                      <a href={m.href} target="_blank" rel="noopener noreferrer" className="font-bold text-brand-600 underline-offset-4 hover:underline">
+                        {m.name}
+                      </a>
+                    ) : (
+                      <span className="font-bold text-brand-600">{m.name}</span>
+                    )}
+                  </span>
+                ))}
               </p>
               <a
                 href="https://weconnectinovativesolutions.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-fit items-center gap-2 rounded-md transition-opacity hover:opacity-80"
+                className="inline-flex items-center gap-2.5 transition-opacity hover:opacity-80"
               >
                 <span className="font-semibold text-ink">{t('footer.supervisedBy')}</span>
-                <img src="/brand/weconnect-logo.png" alt="We Connect Innovative Solutions" width={147} height={41} className="h-9 w-auto rounded-md" />
+                <img src="/brand/weconnect-logo.png" alt="We Connect Innovative Solutions" width={175} height={53} className="h-8 w-auto" />
               </a>
             </div>
           </div>
@@ -294,6 +307,7 @@ export function StorefrontLayout() {
 
       <WelcomeIntro />
       <InstallPrompt />
+      <FeedbackDialog open={feedbackOpen} onClose={() => setFeedbackOpen(false)} role="customer" />
 
       <ChatAssistant
         mobileBottom={
@@ -313,6 +327,12 @@ export function StorefrontLayout() {
     </div>
   )
 }
+
+/** Footer credits. Add `href` to a member to make their name a link. */
+const DEV_TEAM: { name: string; href?: string }[] = [
+  { name: 'Muhammad Abdullah', href: 'https://9digitalsolutions.online' },
+  { name: 'Shahryar Khan', href: 'https://www.linkedin.com/in/shehryar-khan-3aab4b3b7' },
+]
 
 const VERTICAL_PAGES = ['/', '/restaurants', '/shops']
 // Pages with their own bottom bar or a focused task: no tab bar there.
@@ -363,7 +383,7 @@ function FooterCol({ title, children }: { title: string; children: React.ReactNo
   )
 }
 
-function UserMenu() {
+function UserMenu({ onFeedback }: { onFeedback: () => void }) {
   const { t } = useTranslation()
   const user = useSession()!
   const navigate = useNavigate()
@@ -421,6 +441,18 @@ function UserMenu() {
             <User className="size-4" aria-hidden />
             {t('account.title')}
           </Link>
+          <button
+            role="menuitem"
+            type="button"
+            onClick={() => {
+              setOpen(false)
+              onFeedback()
+            }}
+            className={item}
+          >
+            <MessageSquareHeart className="size-4" aria-hidden />
+            {t('feedback.button')}
+          </button>
           <button
             role="menuitem"
             type="button"

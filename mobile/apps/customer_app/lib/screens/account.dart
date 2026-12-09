@@ -63,6 +63,7 @@ class AccountScreen extends StatelessWidget {
             ]),
             _Group(children: [
               _Item(Icons.support_agent_rounded, context.tr('support.title'), () => _go(context, const SupportScreen())),
+              _Item(Icons.rate_review_outlined, context.tr('fb.button'), () => showFeedbackSheet(context, role: FeedbackRole.customer, source: 'Quick Zaika app · Account')),
               _Item(Icons.translate_rounded, context.tr('account.language'), () => showLanguageSheet(context), trailing: context.isUrdu ? 'اردو' : 'English'),
               _Item(Icons.info_outline_rounded, context.tr('account.about'), () => showAboutDialog(
                     context: context,

@@ -506,7 +506,8 @@
     "reports": "Reports",
     "placeholder": "This screen is built in its module. Phase 0 sets up the shell, routes and design system.",
     "viewStore": "View customer site",
-    "ads": "Ads & promotions"
+    "ads": "Ads & promotions",
+    "feedback": "Feedback"
   },
   "status": {
     "pending": "Pending",
@@ -537,7 +538,7 @@
     "riderTitle": "For riders",
     "riderLead": "Earn on your own schedule.",
     "supervisedBy": "Supervised by",
-    "devTeam": "Developer team"
+    "devTeam": "Development team"
   },
   "partner": {
     "groupBusiness": "Business",
@@ -1533,5 +1534,67 @@
     "iosStep2": "then",
     "iosAction": "Add to Home Screen",
     "later": "Not now"
+  },
+  "feedback": {
+    "button": "Send feedback",
+    "title": "Share your feedback",
+    "lead": {
+      "customer": "Tell us about your ordering experience: a problem you faced, an idea, or anything we can do better.",
+      "restaurant": "Tell the Quick Zaika team how the partner panel is working for your restaurant: problems, ideas or changes you need.",
+      "rider": "Tell the Quick Zaika team about any problem on your deliveries or an idea to make the rider app better."
+    },
+    "name": "Your name",
+    "rating": "Overall rating",
+    "category": "Type",
+    "cat": {
+      "problem": "Problem",
+      "idea": "Suggestion",
+      "design": "Design",
+      "other": "Other"
+    },
+    "message": "Your feedback",
+    "placeholder": {
+      "customer": "What happened? Which order or page, and what should change?",
+      "restaurant": "Which screen, what happened, and what would help your kitchen?",
+      "rider": "Which delivery or screen, what happened, and what should change?"
+    },
+    "send": "Send feedback",
+    "errName": "Please enter your name.",
+    "errRating": "Please choose a rating.",
+    "errMessage": "Please write a few words of feedback.",
+    "thanks": "Thank you!",
+    "thanksLead": "Your feedback has reached the Quick Zaika team.",
+    "close": "Close",
+    "role": {
+      "all": "All",
+      "customer": "Customer",
+      "restaurant": "Restaurant",
+      "rider": "Rider"
+    },
+    "status": {
+      "all": "All",
+      "new": "New",
+      "seen": "Seen",
+      "resolved": "Resolved"
+    },
+    "admin": {
+      "title": "Feedback",
+      "lead_one": "{{count}} new · average rating {{avg}} from customers, restaurants and riders.",
+      "lead_other": "{{count}} new · average rating {{avg}} from customers, restaurants and riders.",
+      "byRole": "Filter by role",
+      "byStatus": "Filter by status",
+      "empty": "No feedback here yet",
+      "from": "Sent from",
+      "markSeen": "Mark seen",
+      "resolve": "Resolve",
+      "reopen": "Reopen"
+    },
+    "alert": {
+      "one": "New feedback received",
+      "many_one": "{{count}} new feedback",
+      "many_other": "{{count}} new feedback",
+      "view": "View",
+      "later": "Later"
+    }
   }
 }

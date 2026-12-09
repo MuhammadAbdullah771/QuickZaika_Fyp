@@ -1,8 +1,10 @@
 import { useTranslation } from 'react-i18next'
-import { BarChart3, Bike, CreditCard, LayoutDashboard, LifeBuoy, Megaphone, ReceiptText, Route, Settings, Store, TicketPercent, Users } from 'lucide-react'
+import { BarChart3, MessageSquareHeart, Bike, CreditCard, LayoutDashboard, LifeBuoy, Megaphone, ReceiptText, Route, Settings, Store, TicketPercent, Users } from 'lucide-react'
 import { PanelLayout, type PanelNavItem } from '@/components/layout/PanelLayout'
 import { adminOrdersStore, adminRestaurantsStore, needsRider, refundsStore, ridersStore, settlementsStore, ticketsStore } from '@/mocks/admin'
 import { adsStore } from '@/mocks/ads'
+import { feedbackStore } from '@/features/feedback/feedback'
+import { FeedbackAlert } from './AdminFeedbackPage'
 
 export function AdminLayout() {
   const flagged = adminOrdersStore.useStore((l) => l.filter((o) => o.flag).length)
@@ -11,6 +13,7 @@ export function AdminLayout() {
   const pendingRiders = ridersStore.useStore((l) => l.filter((r) => !r.verified).length)
   const pendingMoney = settlementsStore.useStore((l) => l.filter((s) => s.status === 'pending').length) + refundsStore.useStore((l) => l.filter((r) => r.status === 'requested').length)
   const openTickets = ticketsStore.useStore((l) => l.filter((x) => x.status === 'open').length)
+  const newFeedback = feedbackStore.useStore((l) => l.filter((f) => f.status === 'new').length)
   const pendingAds = adsStore.useStore((l) => l.filter((c) => c.status === 'pending_review').length)
 
   const nav: PanelNavItem[] = [
@@ -18,6 +21,7 @@ export function AdminLayout() {
     { to: '/admin/orders', labelKey: 'panel.orders', icon: ReceiptText, badge: flagged, groupKey: 'admin.groupOps' },
     { to: '/admin/dispatch', labelKey: 'panel.dispatch', icon: Route, badge: unassigned },
     { to: '/admin/support', labelKey: 'panel.support', icon: LifeBuoy, badge: openTickets },
+    { to: '/admin/feedback', labelKey: 'panel.feedback', icon: MessageSquareHeart, badge: newFeedback },
     { to: '/admin/restaurants', labelKey: 'panel.restaurants', icon: Store, badge: pendingPartners, groupKey: 'admin.groupPeople' },
     { to: '/admin/riders', labelKey: 'panel.riders', icon: Bike, badge: pendingRiders },
     { to: '/admin/customers', labelKey: 'panel.customers', icon: Users },
@@ -28,7 +32,12 @@ export function AdminLayout() {
     { to: '/admin/settings', labelKey: 'panel.settings', icon: Settings, groupKey: 'admin.groupSystem' },
   ]
 
-  return <PanelLayout variant="admin" titleKey="panel.adminTitle" nav={nav} headerExtra={<LivePill />} sidebarFooter={<SystemCard />} />
+  return (
+    <>
+      <PanelLayout variant="admin" titleKey="panel.adminTitle" nav={nav} headerExtra={<LivePill />} sidebarFooter={<SystemCard />} />
+      <FeedbackAlert />
+    </>
+  )
 }
 
 function LivePill() {

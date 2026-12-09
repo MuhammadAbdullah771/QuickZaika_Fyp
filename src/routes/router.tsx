@@ -44,6 +44,7 @@ const AdminCoupons = lazy(() => import('@/features/admin/AdminCouponsPage'))
 const AdminSupport = lazy(() => import('@/features/admin/AdminSupportPage'))
 const AdminReports = lazy(() => import('@/features/admin/AdminReportsPage'))
 const AdminSettings = lazy(() => import('@/features/admin/AdminSettingsPage'))
+const AdminFeedback = lazy(() => import('@/features/admin/AdminFeedbackPage'))
 const PartnerLandingPage = lazy(() => import('@/features/join/JoinPages').then((m) => ({ default: m.PartnerLandingPage })))
 const RiderLandingPage = lazy(() => import('@/features/join/JoinPages').then((m) => ({ default: m.RiderLandingPage })))
 const NotFoundPage = lazy(() => import('@/features/NotFoundPage'))
@@ -111,6 +112,7 @@ export const router = createBrowserRouter([
       { path: 'dispatch', element: page(<AdminDispatch />) },
       { path: 'restaurants', element: page(<AdminRestaurants />) },
       { path: 'riders', element: page(<AdminRiders />) },
+      { path: 'feedback', element: page(<AdminFeedback />) },
       { path: 'customers', element: page(<AdminCustomers />) },
       { path: 'payments', element: page(<AdminPayments />) },
       { path: 'coupons', element: page(<AdminCoupons />) },

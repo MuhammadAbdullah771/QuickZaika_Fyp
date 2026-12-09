@@ -94,6 +94,13 @@ class RiderProfileScreen extends StatelessWidget {
                 ),
                 const Divider(indent: 56),
                 ListTile(
+                  leading: const Icon(Icons.rate_review_outlined, color: QzColors.brand600),
+                  title: Text(context.tr('fb.button'), style: const TextStyle(fontWeight: FontWeight.w700)),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => showFeedbackSheet(context, role: FeedbackRole.rider, source: 'QZ Rider app · Profile'),
+                ),
+                const Divider(indent: 56),
+                ListTile(
                   leading: const Icon(Icons.logout_rounded, color: QzColors.danger600),
                   title: Text(context.tr('account.logout'), style: const TextStyle(fontWeight: FontWeight.w700, color: QzColors.danger600)),
                   onTap: () {

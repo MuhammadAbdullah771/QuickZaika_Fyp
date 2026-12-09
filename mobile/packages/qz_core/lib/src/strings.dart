@@ -380,7 +380,26 @@ const qzEn = <String, String>{
   'r.vehicle': 'Vehicle',
   'r.documents': 'Documents',
   'r.approvedDoc': 'Approved',
+  // ── Feedback ──
+  'fb.button': 'Send feedback',
+  'fb.title': 'Share your feedback',
+  'fb.lead.customer': 'Tell us about your ordering experience: a problem you faced, an idea, or anything we can do better.',
+  'fb.lead.rider': 'Tell the Quick Zaika team about any problem on your deliveries or an idea to make the rider app better.',
+  'fb.rating': 'Overall rating',
+  'fb.category': 'Type',
+  'fb.cat.problem': 'Problem',
+  'fb.cat.idea': 'Suggestion',
+  'fb.cat.design': 'Design',
+  'fb.cat.other': 'Other',
+  'fb.message': 'Your feedback',
+  'fb.placeholder.customer': 'What happened? Which order or screen, and what should change?',
+  'fb.placeholder.rider': 'Which delivery or screen, what happened, and what should change?',
+  'fb.send': 'Send feedback',
+  'fb.errRating': 'Please choose a rating.',
+  'fb.errMessage': 'Please write a few words of feedback.',
+  'fb.thanks': 'Thank you! Your feedback reached the Quick Zaika team.',
 };
+
 
 const qzUr = <String, String>{
   'common.free': 'مفت',
@@ -745,4 +764,23 @@ const qzUr = <String, String>{
   'r.vehicle': 'سواری',
   'r.documents': 'دستاویزات',
   'r.approvedDoc': 'منظور',
+  // ── Feedback ──
+  'fb.button': 'فیڈبیک بھیجیں',
+  'fb.title': 'اپنا فیڈبیک دیں',
+  'fb.lead.customer': 'اپنے آرڈر کے تجربے کے بارے میں بتائیں: کوئی مسئلہ، کوئی تجویز، یا کچھ بھی جو ہم بہتر کر سکیں۔',
+  'fb.lead.rider': 'کوئیک ذائقہ ٹیم کو ڈیلیوری کے دوران کسی مسئلے یا رائیڈر ایپ کو بہتر بنانے کی تجویز کے بارے میں بتائیں۔',
+  'fb.rating': 'مجموعی ریٹنگ',
+  'fb.category': 'قسم',
+  'fb.cat.problem': 'مسئلہ',
+  'fb.cat.idea': 'تجویز',
+  'fb.cat.design': 'ڈیزائن',
+  'fb.cat.other': 'دیگر',
+  'fb.message': 'آپ کا فیڈبیک',
+  'fb.placeholder.customer': 'کیا ہوا؟ کون سا آرڈر یا اسکرین، اور کیا بدلنا چاہیے؟',
+  'fb.placeholder.rider': 'کون سی ڈیلیوری یا اسکرین، کیا ہوا، اور کیا بدلنا چاہیے؟',
+  'fb.send': 'فیڈبیک بھیجیں',
+  'fb.errRating': 'براہِ کرم ریٹنگ منتخب کریں۔',
+  'fb.errMessage': 'براہِ کرم چند الفاظ میں فیڈبیک لکھیں۔',
+  'fb.thanks': 'شکریہ! آپ کا فیڈبیک کوئیک ذائقہ ٹیم تک پہنچ گیا۔',
 };
+

@@ -4,6 +4,7 @@ import { CalendarClock, LayoutDashboard, Megaphone, MessageSquareText, ReceiptTe
 import { PanelLayout, type PanelNavItem } from '@/components/layout/PanelLayout'
 import { Rating } from '@/components/ui/primitives'
 import { useLocalName } from '@/lib/format'
+import { FeedbackButton } from '@/features/feedback/FeedbackDialog'
 import { MY_RESTAURANT, partnerOrdersStore, reviewsStore, shopStore } from '@/mocks/partner'
 
 export function PartnerLayout() {
@@ -21,7 +22,12 @@ export function PartnerLayout() {
     { to: '/restaurant/settings', labelKey: 'panel.settings', icon: Settings },
   ]
 
-  return <PanelLayout variant="partner" titleKey="panel.restaurantTitle" nav={nav} headerExtra={<OpenSwitch />} sidebarFooter={<RestaurantCard />} />
+  return <PanelLayout variant="partner" titleKey="panel.restaurantTitle" nav={nav} headerExtra={
+        <>
+          <FeedbackButton role="restaurant" />
+          <OpenSwitch />
+        </>
+      } sidebarFooter={<RestaurantCard />} />
 }
 
 /** Top-bar switch: whether the restaurant is taking orders right now. */

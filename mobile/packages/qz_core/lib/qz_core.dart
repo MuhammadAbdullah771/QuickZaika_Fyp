@@ -11,3 +11,4 @@ export 'src/models.dart';
 export 'src/mock_data.dart';
 export 'src/widgets.dart';
 export 'src/map_preview.dart';
+export 'src/feedback_sheet.dart';
