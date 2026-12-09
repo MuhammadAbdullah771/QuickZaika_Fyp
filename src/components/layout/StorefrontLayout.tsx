@@ -225,9 +225,30 @@ export function StorefrontLayout() {
           </FooterCol>
         </div>
         <div className="border-t border-border">
-          <p className="container-page py-5 text-label text-ink-muted">
-            © {year} Quick Zaika. {t('footer.rights')}
-          </p>
+          <div className="container-page flex flex-col gap-4 py-5 text-label text-ink-muted md:flex-row md:items-center md:justify-between">
+            <p>
+              © {year} Quick Zaika. {t('footer.rights')}
+            </p>
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+              <p>
+                <span className="font-semibold text-ink">{t('footer.devTeam')}:</span>{' '}
+                <a href="https://9digitalsolutions.online" target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-600 hover:underline">
+                  Muhammad Abdullah
+                </a>
+                {' · '}
+                <span>Shahryar Khan</span>
+              </p>
+              <a
+                href="https://weconnectinovativesolutions.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-fit items-center gap-2 rounded-md transition-opacity hover:opacity-80"
+              >
+                <span className="font-semibold text-ink">{t('footer.supervisedBy')}</span>
+                <img src="/brand/weconnect-logo.png" alt="We Connect Innovative Solutions" width={147} height={41} className="h-9 w-auto rounded-md" />
+              </a>
+            </div>
+          </div>
         </div>
       </footer>
 

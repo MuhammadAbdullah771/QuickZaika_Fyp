@@ -535,7 +535,9 @@
     "partnerTitle": "For restaurants",
     "partnerLead": "Grow your kitchen with online orders.",
     "riderTitle": "For riders",
-    "riderLead": "Earn on your own schedule."
+    "riderLead": "Earn on your own schedule.",
+    "supervisedBy": "Supervised by",
+    "devTeam": "Developer team"
   },
   "partner": {
     "groupBusiness": "Business",

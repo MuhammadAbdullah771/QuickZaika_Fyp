@@ -1,1 +1,0 @@
-import{r as o}from"./index-DDmfCtmg.js";const s=(t,e=Date.now())=>Math.max(0,Math.floor((e-new Date(t).getTime())/6e4));function u(t=15e3){const[e,a]=o.useState(()=>Date.now());return o.useEffect(()=>{const n=setInterval(()=>a(Date.now()),t);return()=>clearInterval(n)},[t]),e}export{s as m,u};

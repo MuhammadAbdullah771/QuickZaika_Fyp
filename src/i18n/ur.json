@@ -535,7 +535,9 @@
     "partnerTitle": "ریسٹورنٹس کے لیے",
     "partnerLead": "آن لائن آرڈرز سے اپنا کچن بڑھائیں۔",
     "riderTitle": "رائیڈرز کے لیے",
-    "riderLead": "اپنی مرضی کے اوقات میں کمائیں۔"
+    "riderLead": "اپنی مرضی کے اوقات میں کمائیں۔",
+    "supervisedBy": "زیرِ نگرانی",
+    "devTeam": "ڈیولپر ٹیم"
   },
   "partner": {
     "groupBusiness": "کاروبار",
