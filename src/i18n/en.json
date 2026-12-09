@@ -1517,9 +1517,19 @@
     "label": "Welcome to Quick Zaika",
     "tagline": "Har zaika, minutes mein",
     "title": "Welcome aboard!",
-    "lead": "Hot food and daily essentials from the best local kitchens, at your door in minutes.",    "perkTrack": "Live rider tracking",
+    "lead": "Hot food and daily essentials from the best local kitchens, at your door in minutes.",
+    "perkTrack": "Live rider tracking",
     "start": "Start exploring",
     "signup": "Create a free account",
     "skip": "Skip"
+  },
+  "install": {
+    "title": "Get the Quick Zaika app",
+    "lead": "Install it on your phone for faster ordering, even on a weak connection.",
+    "button": "Install app",
+    "iosStep1": "Tap",
+    "iosStep2": "then",
+    "iosAction": "Add to Home Screen",
+    "later": "Not now"
   }
 }

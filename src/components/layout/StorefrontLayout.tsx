@@ -13,6 +13,7 @@ import { homeFor, logout, useSession } from '@/features/auth/session'
 import { addressesStore } from '@/mocks/api'
 import { ChatAssistant } from '@/features/assistant/ChatAssistant'
 import { WelcomeIntro } from '@/features/welcome/WelcomeIntro'
+import { InstallPrompt } from '@/features/pwa/InstallPrompt'
 import { MobileTabBar } from './MobileTabBar'
 import { LanguageToggle, ThemeToggle } from './Toggles'
 
@@ -271,6 +272,7 @@ export function StorefrontLayout() {
       )}
 
       <WelcomeIntro />
+      <InstallPrompt />
 
       <ChatAssistant
         mobileBottom={
