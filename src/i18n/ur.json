@@ -538,7 +538,9 @@
     "riderTitle": "رائیڈرز کے لیے",
     "riderLead": "اپنی مرضی کے اوقات میں کمائیں۔",
     "supervisedBy": "زیرِ نگرانی",
-    "devTeam": "ڈیولپمنٹ ٹیم"
+    "devTeam": "ڈیولپمنٹ ٹیم",
+    "developedBy": "تیار کردہ",
+    "platform": "فوڈ اور ضروریات ڈیلیوری پلیٹ فارم"
   },
   "partner": {
     "groupBusiness": "کاروبار",

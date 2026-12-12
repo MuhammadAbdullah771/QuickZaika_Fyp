@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { clsx } from 'clsx'
-import { ArrowUp, Banknote, MessageSquareHeart, Bike, ChefHat, ChevronDown, LayoutDashboard, LogOut, MapPin, ReceiptText, ShoppingBag, ShoppingBasket, User } from 'lucide-react'
+import { ArrowUp, Banknote, Code2, MessageSquareHeart, ShieldCheck, Bike, ChefHat, ChevronDown, LayoutDashboard, LogOut, MapPin, ReceiptText, ShoppingBag, ShoppingBasket, User } from 'lucide-react'
 import { Logo } from '@/components/ui/Logo'
 import { Avatar } from '@/components/ui/primitives'
 import { Modal } from '@/components/ui/Modal'
@@ -231,34 +231,64 @@ export function StorefrontLayout() {
           </FooterCol>
         </div>
         <div className="border-t border-border">
-          <div className="container-page flex flex-col gap-3 py-4 text-label text-ink-muted lg:flex-row lg:items-center lg:justify-between">
-            <p>
-              © {year} Quick Zaika. {t('footer.rights')}
-            </p>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                <span className="font-semibold text-ink">{t('footer.devTeam')}:</span>
-                {DEV_TEAM.map((m, i) => (
-                  <span key={m.name} className="inline-flex items-center gap-2">
-                    {i > 0 && <span className="text-ink-muted" aria-hidden>·</span>}
-                    {m.href ? (
-                      <a href={m.href} target="_blank" rel="noopener noreferrer" className="font-bold text-brand-600 underline-offset-4 hover:underline">
-                        {m.name}
+          <div className="container-page grid grid-cols-[minmax(0,1fr)] items-center gap-6 py-6 text-center lg:grid-cols-[1fr_auto_1fr] lg:text-start">
+            {/* Left: brand + copyright */}
+            <div className="space-y-1 lg:pe-8">
+              <p className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.14em] text-brand-600 uppercase">
+                <span className="size-1.5 rounded-full bg-brand-600" aria-hidden />
+                Quick Zaika
+              </p>
+              <p className="text-body-sm font-semibold text-ink">
+                © {year} Quick Zaika. {t('footer.rights')}
+              </p>
+              <p className="text-label text-ink-muted">{t('footer.platform')}</p>
+            </div>
+
+            {/* Centre: development team card */}
+            <div className="relative mx-auto max-w-full lg:before:absolute lg:before:inset-y-3 lg:before:-start-8 lg:before:w-px lg:before:bg-border lg:after:absolute lg:after:inset-y-3 lg:after:-end-8 lg:after:w-px lg:after:bg-border">
+              <div className="rounded-lg border border-border bg-surface-0 px-4 pt-2.5 pb-3 shadow-card">
+                <p className="flex items-center justify-center gap-1.5 text-[11px] font-bold tracking-[0.14em] text-ink-muted uppercase">
+                  <Code2 className="size-3.5 text-brand-600" aria-hidden />
+                  {t('footer.developedBy')}
+                </p>
+                <div className="mt-2 flex flex-wrap justify-center gap-2">
+                  {DEV_TEAM.map((m) => {
+                    const initials = m.name.split(' ').map((w) => w[0]).slice(0, 2).join('')
+                    const inner = (
+                      <>
+                        <span className="grid size-7 place-items-center rounded-md bg-brand-600 text-[11px] font-bold text-white">{initials}</span>
+                        <span className="text-body-sm font-bold text-ink">{m.name}</span>
+                      </>
+                    )
+                    const cls = 'inline-flex items-center gap-2 rounded-md border border-border bg-surface-50 py-1.5 ps-1.5 pe-3 transition-colors'
+                    return m.href ? (
+                      <a key={m.name} href={m.href} target="_blank" rel="noopener noreferrer" className={clsx(cls, 'hover:border-brand-600 hover:bg-brand-50')}>
+                        {inner}
                       </a>
                     ) : (
-                      <span className="font-bold text-brand-600">{m.name}</span>
-                    )}
-                  </span>
-                ))}
+                      <span key={m.name} className={cls}>
+                        {inner}
+                      </span>
+                    )
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Right: supervisor */}
+            <div className="flex flex-col items-center gap-1.5 lg:items-end lg:ps-8">
+              <p className="flex items-center gap-1.5 text-[11px] font-bold tracking-[0.14em] text-ink-muted uppercase">
+                <ShieldCheck className="size-3.5 text-brand-600" aria-hidden />
+                {t('footer.supervisedBy')}
               </p>
               <a
                 href="https://weconnectinovativesolutions.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 transition-opacity hover:opacity-80"
+                aria-label="We Connect Innovative Solutions"
+                className="inline-flex items-center rounded-lg border border-border bg-surface-0 px-3 py-1.5 shadow-card transition-colors hover:border-brand-600"
               >
-                <span className="font-semibold text-ink">{t('footer.supervisedBy')}</span>
-                <img src="/brand/weconnect-logo.png" alt="We Connect Innovative Solutions" width={175} height={53} className="h-8 w-auto" />
+                <img src="/brand/weconnect-logo.png" alt="We Connect Innovative Solutions" width={175} height={53} className="h-10 w-auto" />
               </a>
             </div>
           </div>

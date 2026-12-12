@@ -538,7 +538,9 @@
     "riderTitle": "For riders",
     "riderLead": "Earn on your own schedule.",
     "supervisedBy": "Supervised by",
-    "devTeam": "Development team"
+    "devTeam": "Development team",
+    "developedBy": "Developed by",
+    "platform": "Food & Essentials Delivery Platform"
   },
   "partner": {
     "groupBusiness": "Business",
